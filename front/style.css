@@ -1,0 +1,215 @@
+body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    background-color: #212020;
+    align-items: center;
+    font-family: 'Open Sans';
+}
+h1 {
+    background: rgb(255, 255, 255);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-family: 'Open Sans';
+    
+
+}
+#title{
+    font-family: 'Open Sans';
+    font-size: 100px;
+
+
+}
+#container {
+    height: 100%;
+    background-color: #3C3C3C;
+}
+
+#drawing-board{
+    height: 600px;
+    width: 600px;
+    background-color: #C0C0C0;
+    position:absolute;
+    left: 30%;
+    top: 10%;
+
+}
+#drawing-board:hover{
+    cursor: pointer;
+
+}
+#containerLog{
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+    height: 100vh;
+    
+}
+h2 {
+	text-align: center;
+	margin-bottom: 40px;
+    color:white;
+}
+#subButton{
+    font-size: large;
+    background-color: transparent;
+    float: right;
+    border: none;
+    border-radius: 4px;
+    color:white;
+    padding: 20px;
+    margin-right: 10px;
+}
+#sign{
+    font-size: large;
+    background-color: transparent;
+    float: left;
+    border: none;
+    border-radius: 4px;
+    color:white;
+    padding: 20px;
+
+}
+#sign, #sign2{
+    cursor: pointer;
+}
+#subButton:hover {
+    transform: scale(1.2);
+    cursor: pointer;
+    background-color: #507162;
+}
+.labels{
+    color: #ffffff;
+	font-size: 18px;
+	padding: 10px;
+}
+input {
+	display: block;
+	border: 2px solid #ccc;
+	width: 95%;
+	padding: 10px;
+	margin: 10px auto;
+	border-radius: 5px;
+}
+
+#signUP{
+    display: none;
+    width: 500px;
+	padding: 30px;
+	background: #ea1555;
+	border-radius: 15px;
+}
+#signIN{
+    width: 500px;
+	padding: 30px;
+	background: #ea1555;
+	border-radius: 15px;
+}
+.error{
+    color:red;
+    font-size: 20px;
+}
+#welcome{
+    display: flex;
+	align-items: center;
+	justify-content: center;
+    font-size: 80px;
+}
+#lob{
+    display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+
+    
+}
+.roomLabel{
+    font-size: 30px;
+    color: aliceblue;
+    padding: 10px;
+}
+.room{
+    font-size: large;
+    background-color: #1e2550;
+    border: none;
+    border-radius: 2px;
+    color:white;
+    padding: 20px;
+
+}
+.room:hover {
+    transform: scale(1.2);
+    cursor: pointer;
+    background-color: #507162;
+}
+#logoutBut{
+    font-size: 20px;
+    background-color: transparent;
+    float: left;
+    border: none;
+    border-radius: 4px;
+    color:white;
+    padding: 10px;
+    position: fixed;
+    top: 10px;
+    text-decoration: none;
+}
+#logoutBut:hover{
+    background-color: #7c0b0b;
+}
+#war{
+    display:none;
+    position: fixed;
+    background-color: #a15758;
+    width: 600px;
+    height: 400px;
+    left: 30%;
+    top: 20%;
+    align-items: center;
+	justify-content: center;
+    
+}
+#attacer{
+    align-items: left;
+	justify-content: left;
+    font-size: 100px;
+    top: 40%;
+    left: 20%;
+}
+#deff{
+    align-items: right;
+	justify-content: right;
+    font-size: 100px;
+    top: 40%;
+    right: 20%;
+}
+#ready{
+    width: auto;
+    top: 40%;
+	padding: 30px;
+	background: transparent;
+	border-radius: 15px;
+    right: 10%;
+    position: absolute;
+    align-items: right;
+	justify-content: right;
+}
+#start{
+    right: 0px;
+    position: relative;
+    font-size: large;
+    background-color: #1e2550;
+    border: none;
+    border-radius: 2px;
+    color:white;
+    padding: 50px;
+    font-size: large;
+}
+#start:hover {
+    transform: scale(1.2);
+    cursor: pointer;
+    background-color: #507162;
+}

@@ -1,0 +1,126 @@
+//document.getElementById("join").style.backgroundColor = "#370617";
+let joinableGames=[];
+
+
+
+
+
+
+publicButt=document.getElementsByClassName("popUpbutton");
+
+
+publicButt[3].style.backgroundColor ="#370617";
+publicButt[2].onclick =function(){document.getElementById("hidden").value = "1";    publicButt[2].style.backgroundColor ="#370617"; publicButt[3].style.backgroundColor = "transparent"; } 
+publicButt[3].onclick =function(){document.getElementById("hidden").value = "0";    publicButt[3].style.backgroundColor ="#370617"; publicButt[2].style.backgroundColor = "transparent"; } 
+function createGame(){
+  document.getElementById("join").style.backgroundColor="transparent";
+  document.getElementById("createGame").style.backgroundColor = "#370617";
+  document.getElementById("createDiv").style.display = "block";
+  document.getElementById("joinEvolution").style.display = "none";
+
+}
+function joinGame(){
+  document.getElementById("join").style.backgroundColor="#370617";
+  document.getElementById("createGame").style.backgroundColor = "transparent";
+  document.getElementById("createDiv").style.display = "none";
+  document.getElementById("joinEvolution").style.display = "block";
+  getJoinableGames();
+}
+function openMulti(){
+    document.getElementById("popUpMulti").style.visibility="visible";
+}
+function hideMulti(){
+    document.getElementById("popUpMulti").style.visibility="hidden";
+}
+dragElement(document.getElementById("popUpMulti"));
+function dragElement(pop) {
+
+  //pop = document.getElementById("popUpMulti");
+  let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+ // if (document.getElementById("popUpdrag")) 
+  document.getElementById("popUpdrag").onmousedown = dragMouseDown;
+  //else 
+    //pop.onmousedown = dragMouseDown;
+  function dragMouseDown(e) {
+    //e = e || window.event;
+    e.preventDefault();
+    pos3 = e.clientX;
+    pos4 = e.clientY;
+    document.onmouseup = closeDragElement;
+    document.onmousemove = elementDrag;
+  }
+  
+    function elementDrag(e) {
+      //e = e || window.event;
+      e.preventDefault();
+      pos1 = pos3 - e.clientX;
+      pos2 = pos4 - e.clientY;
+      pos3 = e.clientX;
+      pos4 = e.clientY;
+      pop.style.top = (pop.offsetTop - pos2) + "px";
+      pop.style.left = (pop.offsetLeft - pos1) + "px";
+    }
+  
+    function closeDragElement() {
+      document.onmouseup = null;
+      document.onmousemove = null;
+    }
+}
+
+
+
+
+
+async function getJoinableGames() {
+  console.log("ok")
+  let receivedArray=[];
+  try 
+  {
+      const response = await fetch('../back/searchGames.php');
+      if (!response.ok) 
+      {
+          throw new Error(`HTTP error! Status: ${response.status}`);
+      }
+      receivedArray = await response.json();
+      //console.log(receivedArray);
+    //setPiece(receivedArray);
+  } 
+  catch (error) 
+  {
+      console.error('Error fetching data:', error);
+  }
+  
+  console.log(receivedArray);
+  for(let i=0;i<receivedArray.length;i++)
+  {
+    if(receivedArray.length!=joinableGames.length)
+    {
+      
+      
+      joinableGames[i]= receivedArray[i];
+      const node = document.createElement("p");
+      node.textContent = "player : " +joinableGames[i][1];
+      //const textnode = document.createTextNode("player : " +joinableGames[i]);
+      const butt = document.createElement("button");
+      butt.textContent = "Join";
+      butt.dataset.index = i; 
+      //const textnbutt = document.createTextNode("Join");
+      //butt.appendChild(textnbutt);
+      butt.setAttribute("class", "popUpity");
+      butt.addEventListener('click', function () 
+      { 
+        console.log(butt.dataset.index);
+        console.log(joinableGames[i]);
+        window.location.href = '../back/checkUser.php?id='+joinableGames[i][0]+'&user='+joinableGames[i][1];
+      });
+      //butt.setAttribute("id", joinableGames[i]);
+      //butt.addEventListener("onclick")
+      //node.appendChild(textnode);
+      node.appendChild(butt);
+      node.setAttribute("id", "popUpText");
+      document.getElementById("joinEvolution").appendChild(node);
+    }
+    
+  }
+  //backGround();
+}

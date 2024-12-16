@@ -1,0 +1,284 @@
+body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    background-color: #000000;
+    align-items: center;
+    /* font-family: 'Open Sans'; */
+    font-family: "Press Start 2P", system-ui;
+}
+h1 {
+    background: rgb(255, 255, 255);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    /* font-family: 'Open Sans'; */
+    font-family: "Press Start 2P", system-ui;
+    font-weight: 400;
+    font-style: normal;
+    
+
+}
+.press-start-2p-regular {
+    font-family: "Press Start 2P", system-ui;
+    font-weight: 400;
+    font-style: normal;
+  }
+#title{
+    /* font-family: 'Open Sans'; */
+    font-family: "Press Start 2P", system-ui;
+    font-size: 100px;
+
+
+}
+#container {
+    height: 100%;
+    background-color: #3C3C3C;
+}
+#containerLog{
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+    height: 100vh;
+    
+
+   
+
+}
+#subButton{
+    font-size: large;
+    background-color: transparent;
+    float: right;
+    border: none;
+    border-radius: 4px;
+    color:white;
+    padding: 20px;
+    margin-right: 10px;
+    font-family: "Press Start 2P", system-ui;
+}
+.labels{
+    color: #ffffff;
+	font-size: 18px;
+	padding: 10px;
+}
+input {
+	display: block;
+	border: 2px solid #ccc;
+	width: 95%;
+	padding: 10px;
+	margin: 10px auto;
+	/* border-radius: 5px; */
+    font-family: "Press Start 2P", system-ui;
+    background: #191919;
+    color: white;
+}
+
+h2 {
+	text-align: center;
+	margin-bottom: 40px;
+    color:white;
+}
+#sign{
+    font-size: large;
+    background-color: transparent;
+    float: left;
+    border: none;
+    border-radius: 4px;
+    color:#ea1555;
+    padding: 20px;
+
+}
+#sign, #sign2{
+    cursor: pointer;
+}
+#signUP{
+    display: none;
+    width: 500px;
+	padding: 30px;
+	background: #191919;
+	/* border-radius: 15px; */
+    border-style: dotted;
+    border-color: rgb(195, 23, 23);
+}
+#signIN{
+    width: 500px;
+	padding: 30px;
+	background: #191919;
+    border-style: dotted;
+    border-color: rgb(195, 23, 23);
+	/* border-radius: 15px; */
+}
+.error{
+    color:red;
+    font-size: 20px;
+}
+#subButton{
+    font-size: large;
+    background-color: transparent;
+    float: right;
+    border: none;
+    /* border-radius: 4px; */
+    color:white;
+    padding: 20px;
+    margin-right: 10px;
+}
+#subButton:hover {
+    transform: scale(1.2);
+    cursor: pointer;
+    background-color: rgb(195, 23, 23);
+}
+#welcome{
+    display: flex;
+	align-items: center;
+	justify-content: center;
+    font-size: 80px;
+}
+#lob{
+    display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+    gap: 30px;
+}
+#logoutBut{
+    font-size: 20px;
+    background-color: transparent;
+    float: left;
+    border: none;
+    border-radius: 4px;
+    color:white;
+    padding: 10px;
+    position: fixed;
+    top: 10px;
+    text-decoration: none;
+}
+#logoutBut:hover{
+    background-color: #7c0b0b;
+}
+.room{
+    font-size: large;
+    background-color: transparent;
+    border: none;
+    border-radius: 2px;
+    color:white;
+    padding: 20px;
+    display: flex;
+    gap: 30px;
+    font-family: "Press Start 2P", system-ui;
+
+}
+.room:hover {
+    transform: scale(1.2);
+    cursor: pointer;
+    background-color: #a13c3c;
+}
+#popUpMulti {
+    visibility: hidden;
+    left: 15%;
+    top: 20%;
+    position: absolute;
+    z-index: 100;
+    background-color: #760606;
+    border: 1px solid #343434;
+    height: 60%;
+    width: 70%;
+    overflow:hidden;
+    
+}
+  
+  #popUpdrag {
+    padding: 10px;
+    cursor: move;
+    z-index: 101;
+    background-color: #210f0f;
+    color: #fff;
+    position: static;
+}
+#popUpButtom1{
+    font-size: medium;
+    background-color:transparent;
+    position: relative;
+    border: none;
+    border-radius: 0px;
+    color:white;
+    padding: 30px;
+    
+
+  }
+  #popUpButtom2{
+    font-size: medium;
+    visibility: hidden;
+    background-color:transparent;
+    right : 0px;
+    position: absolute;
+    border: none;
+    border-radius: 0px;
+    color:white;
+    padding: 20px;
+
+  }
+  #popUpText{
+    padding: 20px;
+    background-color: #987e87;
+  }
+  #popUpButtom1:hover{
+    background-color: #6eb6e2;
+    cursor: pointer;
+  }
+  #popUpButtom2:hover{
+    background-color: #6ee2b0;
+    cursor: pointer;
+  }
+  #closeleader{
+    font-size: medium;
+    background-color:transparent;
+    float: right;
+    
+    border: none;
+    border-radius: 0px;
+    color:white;
+    
+
+  }
+  #closeleader:hover{
+    color:red;
+    cursor: pointer;
+  }
+  .popUpbutton{
+    font-size: medium;
+    background-color:transparent;
+    position: relative;
+    border: none;
+    border-radius: 0px;
+    color:white;
+    padding: 20px;
+  }
+  .popUpbutton:hover{
+    cursor: pointer;
+  }
+  #cont{
+    background-color: #191919;
+    padding: 20px;
+    overflow:auto;
+
+    height: 70%;
+  }
+  .popUpity{
+    font-size: medium;
+    background-color:transparent;
+    position: relative;
+    border: none;
+    border-radius: 0px;
+    color:rgb(31, 34, 90);
+    left: 60%;
+    font-family: "Press Start 2P", system-ui;
+  }
+  .popUpity:hover{
+    cursor: pointer;
+  }
+  #createDiv{
+    display:none;
+   
+  }
