@@ -11,8 +11,7 @@ if (!isset($_GET['id'])) {
 include_once "../back/validateLogin.php";
 include_once '../back/inactive.php';
 //include_once "../back/boardSetUp.php";
-$serverName;
-$serverName= $_GET['id'];
+
 include_once "../back/setUpGame.php";
 //include_once "../back/setTurn.php";
 ?>

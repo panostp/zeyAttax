@@ -2,7 +2,7 @@
 
    include_once 'classes.php';
    global $serverName;
-
+   $serverName= $_GET['id'];
    $stmt = $conn->prepare("SELECT prepPhase FROM lobby WHERE id = ? ");
 	$stmt->bind_param("s", $serverName);
 	$stmt->execute(); 

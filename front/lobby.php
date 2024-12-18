@@ -31,7 +31,7 @@
                     <button class="popUpbutton" type="button">Yes</button>
                     <button class="popUpbutton" type="button">No</button>
                     <input type="hidden" name="username" value= "<?php echo htmlspecialchars($_SESSION['username']); ?>">
-                    <input type="hidden" id="hidden" name="public" value= "1">
+                    <input type="hidden" id="hidden" name="public" value= "0">
                     <button id="subButton" type="submit">Create</button>
                 </form>
 
