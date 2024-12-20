@@ -82,7 +82,7 @@ canvas.addEventListener('click', function(event){
 // getColor();
 drawBoard();
 // getBoardState();
-pollServer();
+pollServer("kati", "allo");
 //--------------------importand--------------------------------
 // let intervalID;
 // if(!start)
@@ -173,7 +173,11 @@ async function pollServer(from, to) {
         throw new Error(`HTTP error? OH NOOOO Status: ${response.status}`);
     }
     let dataRespond = await response.json();
-    console.log(dataRespond);
+    if(dataRespond['type']=="boardState")
+    {
+        console.log(dataRespond['data']);
+    }
+    
 }
 
 function placePieces(i, color){

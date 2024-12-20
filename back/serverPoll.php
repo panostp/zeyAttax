@@ -15,10 +15,13 @@ $decodedData = json_decode($Data, true);
 //$playerName = $_GET['playerName'];
 $playerName = $decodedData['playerName'];
 $tableName = $decodedData['tableID'];
-$from = $decodedData['from'];
-$to = $decodedData['to'];
-
-//$tableName ="idkcuh";
+$from = "NONE";
+$to = "NONE";
+if(isset($decodedData['from']) && isset($decodedData['to']))
+{
+    $from = $decodedData['from'];
+    $to = $decodedData['to'];
+}
 
 //TODO: add a prepPhase check 
 $stmt = $conn->prepare("SELECT player0 FROM lobby WHERE player0 = ? AND id = ?");
@@ -41,8 +44,27 @@ while (true)
     $row = mysqli_fetch_assoc($result);
     if($row['turn']==$turn)//paikse
     {
+        $stmt = $conn->prepare("SELECT * FROM $tableName");
+       // $stmt->bind_param("s",$tableName);
+        $stmt->execute(); 
+        $result = $stmt->get_result();
+        //$row = mysqli_fetch_assoc($result);
+        
+        //=====================================
+        $boardInfo = array();
+        while($row = mysqli_fetch_array($result, MYSQLI_ASSOC))
+        {
+            $boardInfo[]= $row;
+        }
+
+
+        //==================================== 
         $data = "ok egine afentiko"; 
-        echo json_encode($data);
+        echo json_encode([
+                    'type' => "boardState",
+                    'data' => $boardInfo
+                ]);
+        //echo json_encode($data);
         exit();
     }
     // $currentUpdateTime = filemtime($dataSourceFile); // Get last modified time of the file
