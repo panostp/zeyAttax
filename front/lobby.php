@@ -26,12 +26,18 @@
                     <input type="text" name="servname" placeholder="Name">
                     <br>
                     <br>
+                    <label class="labels">Pick color:</label>
+                    <button id="redButt" type="button">RED</button>
+                    <button id="blueButt" type="button">BLUE</button>
+                    <br>
+                    <br>
                     <label class="labels">Public game:</label>
                     
                     <button class="popUpbutton" type="button">Yes</button>
                     <button class="popUpbutton" type="button">No</button>
                     <input type="hidden" name="username" value= "<?php echo htmlspecialchars($_SESSION['username']); ?>">
                     <input type="hidden" id="hidden" name="public" value= "0">
+                    <input type="hidden" id="color" name="color" value= "0">
                     <button id="subButton" type="submit">Create</button>
                 </form>
 

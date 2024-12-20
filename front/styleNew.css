@@ -282,3 +282,27 @@ h2 {
     display:none;
    
   }
+  #redButt{
+    font-size: medium;
+    background-color:red;
+    position: relative;
+    border: none;
+    border-radius: 0px;
+    color:white;
+    padding: 20px;
+  }
+  #redButt:hover{
+    cursor: pointer;
+  }
+  #blueButt{
+    font-size: medium;
+    background-color:blue;
+    position: relative;
+    border: none;
+    border-radius: 0px;
+    color:blue;
+    padding: 20px;
+  }
+  #blueButt:hover{
+    cursor: pointer;
+  }

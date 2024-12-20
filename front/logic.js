@@ -7,6 +7,7 @@ let piecesArray=[]; //id, owner, unit
 // let placeRound=true;
 let from, to, move=false;
 let doAgain = true;
+
 // let turn=true;
 // let color, enemyColor;
 // let ours=document.getElementById("uName");
@@ -81,7 +82,7 @@ canvas.addEventListener('click', function(event){
 // getColor();
 drawBoard();
 // getBoardState();
-// pollServer();
+pollServer();
 //--------------------importand--------------------------------
 // let intervalID;
 // if(!start)
@@ -138,7 +139,7 @@ function drawBoard(){
                 board.push({x:j, y:i});
                 ctx.stroke();
                 piecesArray.push({id:(count),owner:("NONE"),unit:("NONE")});//////
-                console.log(piecesArray[count].owner)
+                //console.log(piecesArray[count].owner)
                 count++;
             }
         } 
@@ -151,11 +152,30 @@ function drawBoard(){
         piecesArray[i].id = i;
         piecesArray[i].owner = "player";
         piecesArray[i].unit = "PAWN";
-        console.log(piecesArray[i].owner)
+        //console.log(piecesArray[i].owner)
         //placePieceBoard("10", "red", i);
         
     }
 }
+async function pollServer(from, to) {
+    var dataSend = JSON.stringify({ tableID: tableID, playerName:playerName , from:from, to:to });
+    const response= await fetch('../back/makeMove.php', 
+    {
+        method: 'POST',
+        headers: 
+        {
+            'Content-Type': 'application/json',
+        },
+    body: dataSend,
+    });
+    if (!response.ok) 
+    {
+        throw new Error(`HTTP error? OH NOOOO Status: ${response.status}`);
+    }
+    let dataRespond = await response.json();
+    console.log(dataRespond);
+}
+
 function placePieces(i, color){
     ctx.beginPath();
    // let pos = {x:board[i].x+board[i+1].x/2, y:board[i].y};
@@ -212,7 +232,7 @@ async function getBoardState() {
     }
     backGround();
 }
-async function giveBoardState(fromPiece, toPiece){
+/*async function giveBoardState(fromPiece, toPiece){
     turn=true;
     var board = JSON.stringify({ from: fromPiece, to:toPiece });
     const response= await fetch('../back/movePiece.php', {
@@ -255,7 +275,7 @@ async function giveBoardState(fromPiece, toPiece){
             movePiecePlacementRound(from, to, false);
             
         }
-}
+}*/
 function placePieceBoard(piece ,player1, i){
     ctx.font = "30px Open Sans";
     ctx.textBaseline ="middle";

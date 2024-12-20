@@ -12,7 +12,7 @@ include_once "../back/validateLogin.php";
 include_once '../back/inactive.php';
 //include_once "../back/boardSetUp.php";
 
-include_once "../back/setUpGame.php";
+//include_once "../back/setUpGame.php";
 //include_once "../back/setTurn.php";
 ?>
 <!DOCTYPE html>
@@ -78,6 +78,10 @@ if (isset($_GET['user'])) {
     <div id="ready">
         <button id="start" onclick="hideThis()"> READY </button>
     </div>
+    <script>
+        const tableID = "<?php echo $_GET['id']; ?>";
+        const playerName =  "<?php echo $_SESSION['username']; ?>"
+    </script>
     <script src="./logic.js"></script> 
 </body>
 </html>

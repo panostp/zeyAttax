@@ -19,7 +19,7 @@
         $result = $stmt->get_result();
         if(mysqli_num_rows($result) > 0)
         {
-            header("Location: ../front/lobby.php?error=You are already in a different game");
+            header("Location: ../front/lobby.php?error=".urlencode("You are already in a different game"));
             exit();
         }
         if(isset($_POST['servname']) && strlen($_POST['servname'])<10 && strlen($_POST['servname'])>3)
@@ -43,11 +43,17 @@
                 $stmt->bind_param("ssiii",$tablename, $_POST['username'], $temp, $temp2 , $public);
                 $stmt->execute(); 
                 $result = $stmt->get_result();
+
+                //==============================
+                
+
+                //$conn->close();
                 if (!$result) 
-                   {
+                {
+                    include_once "../back/setUpGame.php";
                     header("Location: ../front/game.php?id=".urlencode($tablename));
-                     exit();
-                   }
+                    exit();
+                }
                 
             }
             else 
@@ -55,7 +61,7 @@
                 header("Location: ../front/lobby.php?error=error creating game");
                 exit();
             }
-            $conn->close();
+            //$conn->close();
         }
         else
         {

@@ -1,8 +1,8 @@
 <?php
 
    include_once 'classes.php';
-   global $serverName;
-   $serverName= $_GET['id'];
+   global $tablename;
+   $serverName= $tablename;
    $stmt = $conn->prepare("SELECT prepPhase FROM lobby WHERE id = ? ");
 	$stmt->bind_param("s", $serverName);
 	$stmt->execute(); 
@@ -13,11 +13,12 @@
       //$player0 = getPlayer0();
 
       function checkForroom(){
-       $dbname = "ataxx";
-       include "connect.php";
+
+         $dbname = "ataxx";
+         include "connect.php";
        //global $room;
-       $sqlCHECK = "SELECT id FROM $room";
-       $resultCHECK = mysqli_query($conn, $sqlCHECK);
+         $sqlCHECK = "SELECT id FROM $room";
+         $resultCHECK = mysqli_query($conn, $sqlCHECK);
    
        if (mysqli_num_rows($resultCHECK) >= 0) 
        {
