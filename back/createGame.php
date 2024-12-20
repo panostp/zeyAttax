@@ -37,10 +37,15 @@
             {
                 //echo "Table 'Employees' created successfully.";
                 $public = $_POST['public'];
+                $red = "NONE";
+                if($_POST['color'] == '1')
+                {
+                    $red = $_POST['username'];
+                }
                 $temp = 0; 
                 $temp2=1;
-                $stmt = $conn->prepare("INSERT INTO lobby(id, player0, turn, prepPhase, public) VALUES(?, ?, ?, ?, ?)");
-                $stmt->bind_param("ssiii",$tablename, $_POST['username'], $temp, $temp2 , $public);
+                $stmt = $conn->prepare("INSERT INTO lobby(id, player0, red, turn, prepPhase, public) VALUES(?, ?, ?, ?, ?, ?)");
+                $stmt->bind_param("sssiii",$tablename, $_POST['username'], $red,  $temp, $temp2 , $public);
                 $stmt->execute(); 
                 $result = $stmt->get_result();
 

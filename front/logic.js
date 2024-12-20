@@ -62,6 +62,7 @@ canvas.addEventListener('click', function(event){
                // movePiecePlacementRound(from, to, true);
                 ////////////////////
                 //giveBoardState(piecesArray[from].id, piecesArray[to].id);
+                pollServer(piecesArray[from].id, piecesArray[to].id);
                 ///////////////////
                 //movePiecePlacementRound(from, to);
             }
@@ -82,7 +83,7 @@ canvas.addEventListener('click', function(event){
 // getColor();
 drawBoard();
 // getBoardState();
-pollServer("kati", "allo");
+//pollServer("kati", "allo");
 //--------------------importand--------------------------------
 // let intervalID;
 // if(!start)
@@ -156,10 +157,11 @@ function drawBoard(){
         //placePieceBoard("10", "red", i);
         
     }
+    pollServer("NONE", "NONE");
 }
 async function pollServer(from, to) {
     var dataSend = JSON.stringify({ tableID: tableID, playerName:playerName , from:from, to:to });
-    const response= await fetch('../back/makeMove.php', 
+    const response= await fetch('../back/serverPoll.php', 
     {
         method: 'POST',
         headers: 
@@ -176,6 +178,37 @@ async function pollServer(from, to) {
     if(dataRespond['type']=="boardState")
     {
         console.log(dataRespond['data']);
+
+        //======================
+        piecesArray = dataRespond['data'];
+   
+        for(let i=0;i<100;i++)
+        {
+            clearPieceBoard(i); 
+            setPiece(i);
+            // if(piecesArray[i].byWho!='NONE' && piecesArray[i].byWho!=ours.textContent)
+            // {
+            //     document.getElementById("other").textContent=piecesArray[i].byWho;
+            // }
+        }
+    }
+    else if(dataRespond['type']=="test")
+    {
+        console.log(dataRespond['data']);
+    }
+    else if(dataRespond['type']=="illigal")
+    {
+        piecesArray = dataRespond['data'];
+   
+        for(let i=0;i<100;i++)
+        {
+            clearPieceBoard(i); 
+            setPiece(i);
+            // if(piecesArray[i].byWho!='NONE' && piecesArray[i].byWho!=ours.textContent)
+            // {
+            //     document.getElementById("other").textContent=piecesArray[i].byWho;
+            // }
+        }
     }
     
 }
@@ -404,7 +437,7 @@ function setPiece(i){
         case "BLOCK":
             blocked(i);
             break;
-        case "PAWN":
+        case "pawn":
             placePieces(i,color);
             break;
         default:

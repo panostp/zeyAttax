@@ -6,8 +6,6 @@ if (!isset($_GET['id'])) {
     
 }
 
-
-
 include_once "../back/validateLogin.php";
 include_once '../back/inactive.php';
 //include_once "../back/boardSetUp.php";
@@ -43,8 +41,6 @@ if (isset($_GET['user'])) {
         <div id="d12">
         <h1 id="turn">prep phase</h1>
         </div>
-        <h1>Dead Enemy Units:</h1>
-        <h2 id="deadUnits"> </h2>
     </div>
     
         <div id="war" width="600" height="400">
@@ -79,6 +75,29 @@ if (isset($_GET['user'])) {
         <button id="start" onclick="hideThis()"> READY </button>
     </div>
     <script>
+
+        const colorMe = "<?php
+        include "../back/connect.php";
+        $dbname = "ataxx";
+        $stmt = $conn->prepare("SELECT red  FROM lobby WHERE  id = ? ");
+        $stmt->bind_param("s",  $_GET['id']);
+        $stmt->execute(); 
+        $result = $stmt->get_result();
+        
+        if(mysqli_num_rows($result) == 0)
+        {
+            $row = mysqli_fetch_assoc($result);
+            if($row['red']==  $_SESSION['username'])
+            {
+                echo 'red';
+            }
+            else
+            {
+                echo 'blue';
+            }
+        }
+        ?>" ;
+        
         const tableID = "<?php echo $_GET['id']; ?>";
         const playerName =  "<?php echo $_SESSION['username']; ?>"
     </script>

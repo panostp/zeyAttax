@@ -7,8 +7,8 @@ let joinableGames=[];
 
 
 publicButt=document.getElementsByClassName("popUpbutton");
-document.getElementById("redButt").onclick = function(){document.getElementById("color").value = "0";document.getElementById("redButt").style.color="white";document.getElementById("blueButt").style.color="blue";}
-document.getElementById("blueButt").onclick = function(){document.getElementById("color").value = "1";document.getElementById("blueButt").style.color="white";document.getElementById("redButt").style.color="red";}
+document.getElementById("redButt").onclick = function(){document.getElementById("color").value = "1";document.getElementById("redButt").style.color="white";document.getElementById("blueButt").style.color="blue";}
+document.getElementById("blueButt").onclick = function(){document.getElementById("color").value = "0";document.getElementById("blueButt").style.color="white";document.getElementById("redButt").style.color="red";}
 
 publicButt[3].style.backgroundColor ="#370617";
 publicButt[2].onclick =function(){document.getElementById("hidden").value = "1";    publicButt[2].style.backgroundColor ="#370617"; publicButt[3].style.backgroundColor = "transparent"; } 

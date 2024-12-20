@@ -1,31 +1,31 @@
 <?php
-$stmt = $conn->prepare("SELECT * FROM '$tableName' WHERE id=?");
-$stmt->bind_param("i",$from);
-$stmt->execute(); 
-$result = $stmt->get_result();
+// $stmt = $conn->prepare("SELECT * FROM '$tableName' WHERE id=?");
+// $stmt->bind_param("i",$from);
+// $stmt->execute(); 
+// $result = $stmt->get_result();
 
-
-function valid($to, $from)
+// echo json_encode([
+//     'type' => "test",
+//     'data' => $boardInfo[$from]['byWho']
+// ]);
+// exit();
+function validMove($to, $from)
 {
-    return true;
+    return false;
 }
-
-if(mysqli_num_rows($result) >0)
+if($boardInfo[$from]['byWho']==$playerName && $boardInfo[$to]['byWho'] == "NONE" && validMove($to, $from))
 {
-    $fromRow = mysqli_fetch_assoc($result);
-    $stmt = $conn->prepare("SELECT * FROM '$tableName' WHERE id=?");
-    $stmt->bind_param("i",$to);
-    $stmt->execute(); 
-    $result = $stmt->get_result();
-    $toRow = mysqli_fetch_assoc($result);
-    if($fromRow['byWHo']!=$toRow['byWho'] && valid($toRow['id'], $fromRow['id']))
-    {
-
-    }
-
-
+    $poop;
+    exit();
 }
-
+else //Not valid move
+{
+    echo json_encode([
+        'type' => "illigal",
+        'data' => $boardInfo
+    ]);
+    exit();
+}
 
 
 

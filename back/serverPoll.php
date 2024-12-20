@@ -2,11 +2,6 @@
 set_time_limit(30);
 header('Content-Type: application/json');
 
-// Simulate a data source (in production, use a database or file storage)
-//$dataSourceFile = 'data.txt'; // File containing the data (e.g., messages)
-
-// Get the timestamp of the last known update (sent by the client)
-//$lastKnownUpdate = isset($_GET['timestamp']) ? intval($_GET['timestamp']) : 0;
 
 $dbname = "ataxx";
 include "connect.php";
@@ -15,14 +10,18 @@ $decodedData = json_decode($Data, true);
 //$playerName = $_GET['playerName'];
 $playerName = $decodedData['playerName'];
 $tableName = $decodedData['tableID'];
-$from = "NONE";
-$to = "NONE";
-if(isset($decodedData['from']) && isset($decodedData['to']))
+$from = 0;
+$to = 0;
+if(isset($decodedData['from']) && isset($decodedData['to']) && $decodedData['from']!="NONE"&& $decodedData['to']!="NONE")
 {
-    $from = $decodedData['from'];
-    $to = $decodedData['to'];
+    $from = (int)$decodedData['from'];
+    $to = (int)$decodedData['to'];
 }
-
+// $type;
+// if(isset($decodedData['type']))
+// {
+//     $type = $decodedData['type'];
+// }
 //TODO: add a prepPhase check 
 $stmt = $conn->prepare("SELECT player0 FROM lobby WHERE player0 = ? AND id = ?");
 $stmt->bind_param("ss",$playerName,  $tableName);
@@ -59,13 +58,15 @@ while (true)
 
 
         //==================================== 
-        $data = "ok egine afentiko"; 
+        include_once "movePawn.php";
+
+        /*$data = "ok egine afentiko"; 
         echo json_encode([
                     'type' => "boardState",
                     'data' => $boardInfo
                 ]);
         //echo json_encode($data);
-        exit();
+        exit();*/
     }
     // $currentUpdateTime = filemtime($dataSourceFile); // Get last modified time of the file
 
