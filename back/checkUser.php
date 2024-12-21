@@ -53,6 +53,9 @@
         if($row['red'] == "NONE") //player1 einai kokkinos
         {
             //=========
+            $stmt = $conn->prepare("UPDATE lobby SET red = ? WHERE id = ? ");
+            $stmt->bind_param("ss",$player1, $id);
+            $stmt->execute(); 
             $stmt = $conn->prepare("UPDATE $id SET byWho = ? WHERE byWho = 'red' ");
             $stmt->bind_param("s",$player1);
             $stmt->execute(); 

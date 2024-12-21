@@ -84,7 +84,7 @@ if (isset($_GET['user'])) {
         $stmt->execute(); 
         $result = $stmt->get_result();
         
-        if(mysqli_num_rows($result) == 0)
+        if(mysqli_num_rows($result) > 0)
         {
             $row = mysqli_fetch_assoc($result);
             if($row['red']==  $_SESSION['username'])
@@ -97,7 +97,11 @@ if (isset($_GET['user'])) {
             }
         }
         ?>" ;
-        
+        let colorYou;
+        if(colorMe=="red")
+            colorYou="blue";
+        else
+            colorYou="red";
         const tableID = "<?php echo $_GET['id']; ?>";
         const playerName =  "<?php echo $_SESSION['username']; ?>"
     </script>

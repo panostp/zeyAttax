@@ -12,6 +12,7 @@
     if(mysqli_num_rows($result)<1)
     {
         //echo json_encode("yall suck");
+        echo json_encode("NONE");
         exit();
     }
     else
