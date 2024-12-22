@@ -49,6 +49,7 @@ class square{
     private string $whatUnit="NONE";
     function setBlocked(){
         $this->blocked = true;
+        $this->byWho = "BLOCKED";
     }
     function setOccupied($occupied){
         $this->occupied = $occupied;

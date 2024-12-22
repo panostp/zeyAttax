@@ -71,9 +71,7 @@ if (isset($_GET['user'])) {
             
         }
     </script> 
-    <div id="ready">
-        <button id="start" onclick="hideThis()"> READY </button>
-    </div>
+
     <script>
 
         const colorMe = "<?php

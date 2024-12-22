@@ -70,7 +70,10 @@ canvas.addEventListener('click', function(event){
 
 
 
-                movePiece(from, to, true); 
+                //movePiece(from, to, true); 
+
+
+
                 ///////////////////
                 //movePiecePlacementRound(from, to);
             }
@@ -121,7 +124,7 @@ function drawBoard(){
     let rectWidth = canWidth/10;
     let count=0;
     ctx.beginPath();
-    if(color=="red")
+    if(true)
     {
         for(let i=0; i<canHeight; i+=rectHeight)
         {
@@ -166,8 +169,10 @@ function drawBoard(){
         
     }*/
     pollServer("giveBoard");
+    
 }
 async function makeMove(from, to) {
+    console.log("apo "+from+ " sto "+to);
     var dataSend = JSON.stringify({ tableID: tableID, playerName:playerName , from:from, to:to});
     const response= await fetch('../back/serverMove.php', 
     {
@@ -185,9 +190,32 @@ async function makeMove(from, to) {
     let dataRespond = await response.json();
     if(dataRespond['type']=="lligal")
     {
-        console.log(dataRespond['type']);
-        console.log(dataRespond['data']);
+        //console.log(dataRespond['type']);
+        console.log("mesa legal sto move");
+        //console.log(dataRespond['data']);
         piecesArray = dataRespond['data'];
+        movePiece(from, to, true); 
+        
+        /*for(let i=0;i<100;i++)
+        {
+            clearPieceBoard(i); 
+            setPiece(i);
+        }*/
+        
+        pollServer();
+    }
+    else if(dataRespond['type']=="spawn")
+    {
+        piecesArray = dataRespond['data'];
+        //movePiece(from, to, true); 
+        
+        for(let i=0;i<100;i++)
+        {
+            clearPieceBoard(i); 
+            setPiece(i);
+        }
+        
+        pollServer();
     }
     else if(dataRespond['type']=="illigal")
     {
@@ -202,6 +230,7 @@ async function makeMove(from, to) {
             //     document.getElementById("other").textContent=piecesArray[i].byWho;
             // }
         }
+        //makeMove(from, to);
         //return false;
     }
     
@@ -225,7 +254,7 @@ async function pollServer(type) {
     let dataRespond = await response.json();
     if(dataRespond['type']=="boardState")
     {
-        console.log(dataRespond['data']);
+       // console.log(dataRespond['data']);
 
         //======================
         piecesArray = dataRespond['data'];
@@ -239,11 +268,12 @@ async function pollServer(type) {
             //     document.getElementById("other").textContent=piecesArray[i].byWho;
             // }
         }
+        pollServer();
     }
     else if(dataRespond['type']=="lligal")
     {
         console.log(dataRespond['type']);
-        console.log(dataRespond['data']);
+        //console.log(dataRespond['data']);
         piecesArray = dataRespond['data'];
     }
     else if(dataRespond['type']=="illigal")
@@ -420,9 +450,9 @@ function movePiece(from, to, isLegal){
     {
         clearPieceBoard(to);
         clearPieceBoard(from);
-        let temp=piecesArray[from];
-        piecesArray[from] = piecesArray[to];
-        piecesArray[to] = temp;
+        // let temp=piecesArray[from];
+        // piecesArray[from] = piecesArray[to];
+        // piecesArray[to] = temp;
         //piecesArray[from].owner = piecesArray[to].owner;
         setPiece(to);
         setPiece(from);

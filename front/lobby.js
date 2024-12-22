@@ -97,14 +97,13 @@ async function getJoinableGames() {
   {
     if(receivedArray.length!=joinableGames.length)
     {
-      
-      
       joinableGames[i]= receivedArray[i];
       const node = document.createElement("p");
-      node.textContent = "player : " +joinableGames[i][1];
+      let name = joinableGames[i][0].slice(0, (joinableGames[i][0].length-4));
+      node.textContent = "Game Name : " +name + "  - Player : "+joinableGames[i][1];
       //const textnode = document.createTextNode("player : " +joinableGames[i]);
       const butt = document.createElement("button");
-      butt.textContent = "Join";
+      butt.textContent = "JOIN";
       butt.dataset.index = i; 
       //const textnbutt = document.createTextNode("Join");
       //butt.appendChild(textnbutt);

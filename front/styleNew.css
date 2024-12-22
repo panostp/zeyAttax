@@ -161,7 +161,7 @@ h2 {
     font-size: large;
     background-color: transparent;
     border: none;
-    border-radius: 2px;
+    /*border-radius: 2px;*/
     color:white;
     padding: 20px;
     display: flex;
@@ -268,11 +268,11 @@ h2 {
   .popUpity{
     font-size: medium;
     background-color:transparent;
-    position: relative;
+    position: absolute;
     border: none;
     border-radius: 0px;
     color:rgb(31, 34, 90);
-    left: 60%;
+    right: 10%;
     font-family: "Press Start 2P", system-ui;
   }
   .popUpity:hover{
