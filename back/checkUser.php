@@ -6,7 +6,7 @@
     if (isset($_GET['id']) /*&& isset($_GET['user'])*/)  
     {
         $id = $_GET['id'];
-        $user = $_GET['user'];
+        //$user = $_GET['user'];
        
         if (empty($_SESSION['username']))
         {
@@ -32,9 +32,9 @@
             exit();
         }
 
-
-        $stmt = $conn->prepare("UPDATE  lobby SET player1 = ? , public = ? WHERE id = ? ");
-        $stmt->bind_param("sis",$player1, $public, $id);
+        $tempoura = 0;
+        $stmt = $conn->prepare("UPDATE  lobby SET player1 = ? , public = ?, prepPhase = ? WHERE id = ? ");
+        $stmt->bind_param("siis",$player1, $public, $tempoura, $id);
         $stmt->execute(); 
         
         $stmt = $conn->prepare("SELECT red FROM  lobby WHERE id = ? ");

@@ -7,6 +7,8 @@ let piecesArray=[]; //id, owner, unit
 // let placeRound=true;
 let from, to, move=false;
 let doAgain = true;
+let getNameOnce = true;
+let enemyName;
 
 // let turn=true;
 // let color, enemyColor;
@@ -33,7 +35,9 @@ setCanvasSize(600,600); //in case you need to change it
 //             console.error('Error fetching data:', error);
 //         }
 //   });
-document.getElementById("uName").textContent = colorMe;
+document.getElementById("uName").style.color = colorMe;
+document.getElementById("other").style.color = colorYou;
+document.getElementById("turn").style.color = "red";
 canvas.addEventListener('click', function(event){
     
     let mouseX = event.clientX - canvas.getBoundingClientRect().left;
@@ -191,16 +195,17 @@ async function makeMove(from, to) {
     if(dataRespond['type']=="lligal")
     {
         //console.log(dataRespond['type']);
-        console.log("mesa legal sto move");
+        document.getElementById("turn").style.color =colorYou;
+        document.getElementById("turn").textContent = "opponents turn"; 
         //console.log(dataRespond['data']);
         piecesArray = dataRespond['data'];
         movePiece(from, to, true); 
         
-        /*for(let i=0;i<100;i++)
+        for(let i=0;i<100;i++)
         {
             clearPieceBoard(i); 
             setPiece(i);
-        }*/
+        }
         
         pollServer();
     }
@@ -208,6 +213,8 @@ async function makeMove(from, to) {
     {
         piecesArray = dataRespond['data'];
         //movePiece(from, to, true); 
+        document.getElementById("turn").style.color =colorYou;
+        document.getElementById("turn").textContent = "opponents turn";
         
         for(let i=0;i<100;i++)
         {
@@ -232,6 +239,22 @@ async function makeMove(from, to) {
         }
         //makeMove(from, to);
         //return false;
+    }
+    else if(dataRespond['type']=="opa")
+    {
+        piecesArray = dataRespond['data'];
+        console.log("OPAAA");
+        for(let i=0;i<100;i++)
+        {
+            clearPieceBoard(i); 
+            setPiece(i);
+                // if(piecesArray[i].byWho!='NONE' && piecesArray[i].byWho!=ours.textContent)
+                // {
+                //     document.getElementById("other").textContent=piecesArray[i].byWho;
+                // }
+        }
+            //makeMove(from, to);
+            //return false;
     }
     
 }
@@ -270,7 +293,26 @@ async function pollServer(type) {
         }
         pollServer();
     }
-    else if(dataRespond['type']=="lligal")
+    else if(dataRespond['type']=="play")
+    {
+        document.getElementById("turn").style.color = "red";
+        document.getElementById("turn").textContent = "your turn";
+       
+        piecesArray = dataRespond['data'];
+        if(getNameOnce)
+            getName();
+        for(let i=0;i<100;i++)
+        {
+            clearPieceBoard(i); 
+            setPiece(i);
+            // if(piecesArray[i].byWho!='NONE' && piecesArray[i].byWho!=ours.textContent)
+            // {
+            //     document.getElementById("other").textContent=piecesArray[i].byWho;
+            // }
+        }
+        //pollServer();
+    }
+    /*else if(dataRespond['type']=="lligal")
     {
         console.log(dataRespond['type']);
         //console.log(dataRespond['data']);
@@ -290,10 +332,34 @@ async function pollServer(type) {
             // }
         }
         //return false;
+    }*/
+    else if(dataRespond['type']=="timeout")
+    {
+        console.log("EXASE APO XRONO");
     }
     
 }
-
+//=============
+async function getName() {
+    var dataSend = JSON.stringify({ tableID: tableID, playerName:playerName });
+    const response= await fetch('../back/getMeTheName.php', 
+    {
+        method: 'POST',
+        headers: 
+        {
+            'Content-Type': 'application/json',
+        },
+    body: dataSend,
+    });
+    if (!response.ok) 
+    {
+        throw new Error(`HTTP error? OH NOOOO Status: ${response.status}`);
+    }
+    let dataRespond = await response.json();
+    enemyName = dataRespond;
+    document.getElementById("other").textContent = enemyName;
+    getNameOnce = false;
+}
 function placePieces(i, color){
     ctx.beginPath();
    // let pos = {x:board[i].x+board[i+1].x/2, y:board[i].y};
@@ -362,6 +428,8 @@ function colorGrid(i){
 function animatePieceIdle(i){
     let startColor;
     let endColor ; 
+    if(piecesArray[i].byWho!=playerName)
+        return;
     if(colorMe=="red")
     {
         startColor = [255, 0, 0];

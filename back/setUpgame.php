@@ -2,13 +2,29 @@
 
    include_once 'classes.php';
    global $tablename;
+   global $playerName;
+   $name = $playerName;
    $serverName= $tablename;
+   /*
    $stmt = $conn->prepare("SELECT prepPhase FROM lobby WHERE id = ? ");
 	$stmt->bind_param("s", $serverName);
 	$stmt->execute(); 
 	$result = $stmt->get_result();
-   $row = mysqli_fetch_assoc($result);
-   if($row["prepPhase"]=="1")
+   $row = mysqli_fetch_assoc($result);*/
+
+   //=========================================
+   
+   $stmt = $conn->prepare("SELECT player0 FROM lobby WHERE player0 = ? AND id = ?");
+   $stmt->bind_param("ss",$playerName,  $serverName);
+   $stmt->execute(); 
+   $result = $stmt->get_result();
+   //$row = mysqli_fetch_assoc($result);
+
+
+
+   //========================================
+  // if($row["prepPhase"]=="1")
+   if(mysqli_num_rows($result) >0)
    {
       //$player0 = getPlayer0();
 
@@ -60,7 +76,7 @@
             for ($j= 0; $j < 10; $j++) 
             {   
                $temp[$i][$j] =new square;
-               if(($i==4 || $i==5)&&($j==2 || $j==3 ||$j==6 || $j==7 ))
+               if(($i==3 || $i==6)&&($j==2 || $j==3 ||$j==6 || $j==7 ))
                {
                   $temp[$i][$j]->setBlocked();
                }
@@ -108,8 +124,13 @@
              exit();
          }*/
          //$sql = "INSERT INTO $room(id, unit, byWho) VALUES ( $id, '$unit', '$byWHo')";
-         $sql = "INSERT INTO $serverName(id, unit, byWho) VALUES ( $id, '$unit', '$byWho')";
-         $result = mysqli_query($conn, $sql);
+         //$sql = "INSERT INTO $serverName(id, unit, byWho) VALUES ( $id, '$unit', '$byWho')";
+        // $result = mysqli_query($conn, $sql);
+
+
+         $stmt = $conn->prepare("INSERT INTO $serverName(id, unit, byWho) VALUES ( ?, ?, ?)");
+         $stmt->bind_param("iss", $id, $unit,  $byWho);
+         $stmt->execute(); 
          // if ($conn->query($sql) === TRUE) {
          // echo "New record created successfully";
          // } else {
@@ -131,10 +152,10 @@
    
 
 
-      $tempo=0;
+     /* $tempo=0;
       $stmt = $conn->prepare("UPDATE  lobby SET prepPhase = ? WHERE id = ? ");
       $stmt->bind_param("is",$tempo, $serverName);
-      $stmt->execute();
+      $stmt->execute();*/
       //$result = $stmt->get_result();
       $conn->close();
    }

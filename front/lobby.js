@@ -112,7 +112,7 @@ async function getJoinableGames() {
       { 
         console.log(butt.dataset.index);
         console.log(joinableGames[i]);
-        window.location.href = '../back/checkUser.php?id='+joinableGames[i][0]+'&user='+joinableGames[i][1];
+        window.location.href = '../back/checkUser.php?id='+joinableGames[i][0];
       });
       //butt.setAttribute("id", joinableGames[i]);
       //butt.addEventListener("onclick")

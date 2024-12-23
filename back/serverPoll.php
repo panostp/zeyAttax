@@ -6,7 +6,7 @@ header('Content-Type: application/json');
 
 
 
-function returnBoard($conn, $tableName){
+function returnBoard($conn, $tableName, $type){
     $stmt = $conn->prepare("SELECT * FROM $tableName");
     $stmt->execute(); 
     $result = $stmt->get_result();
@@ -16,7 +16,7 @@ function returnBoard($conn, $tableName){
         $boardInfo[]= $row;
     }
     echo json_encode([
-        'type' => "boardState",
+        'type' => $type,
         'data' => $boardInfo
             ]);
     exit();
@@ -39,9 +39,8 @@ if(isset($decodedData['from']) && isset($decodedData['to']) )
 $type;
 if(isset($decodedData['type']) && $decodedData['type'] =="giveBoard" )
 {
-    returnBoard($conn, $tableName);
+    returnBoard($conn, $tableName, "boardState");
 }
-//TODO: add a prepPhase check 
 $stmt = $conn->prepare("SELECT player0 FROM lobby WHERE player0 = ? AND id = ?");
 $stmt->bind_param("ss",$playerName,  $tableName);
 $stmt->execute(); 
@@ -55,14 +54,14 @@ if(mysqli_num_rows($result) <1)//first player goes when turn =0
 while (true) 
 {
     clearstatcache();
-    $stmt = $conn->prepare("SELECT turn  FROM lobby WHERE id = ? ");
+    $stmt = $conn->prepare("SELECT turn, prepPhase FROM lobby WHERE id = ? ");
     $stmt->bind_param("s",$tableName);
     $stmt->execute(); 
     $result = $stmt->get_result();
     $row = mysqli_fetch_assoc($result);
-    if($row['turn']==$turn)//paikse
+    if($row['turn']==$turn && $row['prepPhase']==0)//paikse
     {
-        returnBoard($conn, $tableName);
+        returnBoard($conn, $tableName, "play");
 
     }
     usleep(500000); 
@@ -70,7 +69,7 @@ while (true)
     if ((time() - $_SERVER['REQUEST_TIME']) >= 30) 
     {
         echo json_encode([
-            'type' => "timeuut",
+            'type' => "timeout",
             'data' => NULL
         ]);
         exit();

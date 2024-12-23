@@ -1,6 +1,35 @@
 <?php
 
 //include_once "movePawn.php";
+
+
+function checkAdjacent($from, $to, &$boardInfo , $conn, $tableName){
+    $index = $to-11;
+    for($j=0;$j<3;$j++)
+    {
+        $tens = intdiv($index+1, 10);
+        for($i=0;$i<3;$i++)
+        {
+            if($index>0 && $index<100 && $tens == intdiv($index, 10))
+            {
+                
+                if($boardInfo[$index]['byWho']!=$boardInfo[$from]['byWho'] && $boardInfo[$index]['byWho']!="BLOCKED" && $boardInfo[$index]['byWho']!="NONE" && !(($index)%9==0 && ($index+1)%10==0))
+                {
+                    $boardInfo[$index]['byWho'] = $boardInfo[$from]['byWho'];
+                    $stmt = $conn->prepare("UPDATE $tableName SET byWho = ? WHERE id = ? ");
+                    $stmt->bind_param("si", $boardInfo[$index]['byWho'], $boardInfo[$index]['id']);
+                    $stmt->execute();
+                }
+                
+            }
+            $index++;
+            
+        }
+        $index+=7;
+    }
+    //return false;
+    
+}
 function validMove($to, $from)
 {
     if(abs($from-$to)<3  || (abs($from-$to)%10==0 && abs($from-$to)<=20 ) ||  abs($from-$to +10)<2 ||   abs($from-$to -10)<2  ||  abs($from-$to +20)==2 ||   abs($from-$to -20)==2)
@@ -59,6 +88,7 @@ if($row['turn']==$turn)//paikse
     //returnBoard($conn, $tableName);
     if($boardInfo[$from]['byWho']==$playerName && $boardInfo[$to]['byWho'] == "NONE"  && validMove($to, $from))
     {
+        checkAdjacent($from, $to, $boardInfo ,$conn, $tableName);
         $type="";
         if(abs($from-$to)<2 || abs($from-$to)==10 ||  abs($from-$to +10)<2 ||   abs($from-$to -10)<2)
         {
@@ -92,6 +122,8 @@ if($row['turn']==$turn)//paikse
             $turn=0;
         else
             $turn=1;
+        //check adjacent 
+        //checkAdjacent($from, $to, $boardInfo ,$conn, $tableName);
         $stmt = $conn->prepare("UPDATE Lobby SET turn = ? WHERE id = ? ");
         $stmt->bind_param("ss",$turn, $tableName);
         $stmt->execute();
@@ -127,4 +159,3 @@ else
 
 
 ?>
-
