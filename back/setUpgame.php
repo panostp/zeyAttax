@@ -70,7 +70,13 @@
          $conn->close();
       }
       function createBoard(){
+         $dbname = "ataxx";
+         include "connect.php";
+         global $serverName;
+
+
          $temp= array(array());
+         $count=1;
          for ($i=0; $i < 10; $i++) 
          { 
             for ($j= 0; $j < 10; $j++) 
@@ -79,10 +85,37 @@
                if(($i==3 || $i==6)&&($j==2 || $j==3 ||$j==6 || $j==7 ))
                {
                   $temp[$i][$j]->setBlocked();
+                  $block = "BLOCK"; //thanks php
+                  $tempBywho = $temp[$i][$j]->getByWho(); //php i know your car
+                  //boardDatabase($count, "BLOCK", $temp[$i][$j]->getByWho());
+                  $stmt = $conn->prepare("INSERT INTO $serverName(id, unit, byWho) VALUES ( ?, ?, ?)");
+                  $stmt->bind_param("iss", $count, $block,  $tempBywho);
+                  $stmt->execute(); 
                }
+               else
+               {
+                  if(($i==0 && $j==0 ) ||  ($i==9 && $j==9))//blue
+                  {
+                     $temp[$i][$j]->setUnit("pawn", "blue");
+                  }
+                  else if(($i==0 && $j==9 ) ||  ($i==9 && $j==0))//red
+                  {
+                     $temp[$i][$j]->setUnit("pawn", "red");
+                  }
+                  //boardDatabase($count, $temp[$i][$j]->getUnit(), $temp[$i][$j]->getByWho());
+                  $tempBywho = $temp[$i][$j]->getByWho();
+                  $tempUnit = $temp[$i][$j]->getUnit();
+                  $stmt = $conn->prepare("INSERT INTO $serverName(id, unit, byWho) VALUES ( ?, ?, ?)");
+                  $stmt->bind_param("iss", $count, $tempUnit,  $tempBywho);
+                  $stmt->execute(); 
+                  
+               }
+               $count++;
+
             }
          }
-         return $temp;
+         $conn->close();
+         //return $temp;
       }
       function placementRound($board, $red, $blue){
          $count=1;
@@ -139,15 +172,15 @@
    
          $conn->close();
       }
-      $board=createBoard();
-      $red = new player("red");
-      $blue = new player("blue");
+      createBoard();
+      // $red = new player("red");
+      // $blue = new player("blue");
    
-      $board[0][0]->setUnit("pawn", "blue");
-      $board[9][9]->setUnit("pawn", "blue");
-      $board[0][9]->setUnit("pawn", "red");
-      $board[9][0]->setUnit("pawn", "red");
-      placementRound($board, $red, $blue);
+      // $board[0][0]->setUnit("pawn", "blue");
+      // $board[9][9]->setUnit("pawn", "blue");
+      // $board[0][9]->setUnit("pawn", "red");
+      // $board[9][0]->setUnit("pawn", "red");
+      // placementRound($board, $red, $blue);
    
    
 
