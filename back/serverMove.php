@@ -32,7 +32,10 @@ function checkAdjacent($from, $to, &$boardInfo , $conn, $tableName){
 }
 function validMove($to, $from)
 {
-    if(abs($from-$to)<3  || (abs($from-$to)%10==0 && abs($from-$to)<=20 ) ||  abs($from-$to +10)<2 ||   abs($from-$to -10)<2  ||  abs($from-$to +20)==2 ||   abs($from-$to -20)==2)
+
+
+    //$tens = intdiv($index+1, 10);
+    if((abs($from-$to)<3 &&  intdiv($from, 10) == intdiv($to, 10) )|| (abs($from-$to)%10==0 && abs($from-$to)<=20 ) ||  abs($from-$to +10)<2 ||   abs($from-$to -10)<2  ||  abs($from-$to +20)==2 ||   abs($from-$to -20)==2)
     {
         return true;
     }

@@ -357,7 +357,7 @@ h2 {
   cursor: pointer;
 
 }
-#war{
+#gameOver{
   display:none;
   position: fixed;
   background-color: #a15758;
@@ -369,7 +369,7 @@ h2 {
 justify-content: center;
   
 }
-#attacer{
+#gameOverText{
   align-items: left;
 justify-content: left;
   font-size: 100px;
@@ -405,4 +405,3 @@ justify-content: right;
   padding: 50px;
   font-size: large;
 }
-

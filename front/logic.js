@@ -312,27 +312,19 @@ async function pollServer(type) {
         }
         //pollServer();
     }
-    /*else if(dataRespond['type']=="lligal")
+    else if(dataRespond['type']=="lost")
     {
-        console.log(dataRespond['type']);
-        //console.log(dataRespond['data']);
-        piecesArray = dataRespond['data'];
+        document.getElementById("gameOver").style.display='inline-flex';
+        document.getElementById("gameOver").style.zIndex = '10';
+
     }
-    else if(dataRespond['type']=="illigal")
+    else if(dataRespond['type']=="gameOver")
     {
-        piecesArray = dataRespond['data'];
-   
-        for(let i=0;i<100;i++)
-        {
-            clearPieceBoard(i); 
-            setPiece(i);
-            // if(piecesArray[i].byWho!='NONE' && piecesArray[i].byWho!=ours.textContent)
-            // {
-            //     document.getElementById("other").textContent=piecesArray[i].byWho;
-            // }
-        }
-        //return false;
-    }*/
+        document.getElementById("gameOver").style.display='inline-flex';
+        document.getElementById("gameOver").style.zIndex = '10';
+        document.getElementById("gameOverText").textContent= "YOU WON!";
+    
+    }
     else if(dataRespond['type']=="timeout")
     {
         console.log("EXASE APO XRONO");

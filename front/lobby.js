@@ -1,5 +1,6 @@
 //document.getElementById("join").style.backgroundColor = "#370617";
 let joinableGames=[];
+let leaderboard=[];
 
 
 
@@ -29,9 +30,22 @@ function joinGame(){
 }
 function openMulti(){
     document.getElementById("popUpMulti").style.visibility="visible";
+    document.getElementById("topButtons").style.visibility="visible";
+    document.getElementById("popUpTitle").textContent = "Multiplayer";
+    document.getElementById("leaderboard").style.display = "none";
 }
 function hideMulti(){
     document.getElementById("popUpMulti").style.visibility="hidden";
+    document.getElementById("topButtons").style.visibility="hidden";
+}
+function openLeader(){
+  document.getElementById("popUpMulti").style.visibility="visible";
+  document.getElementById("topButtons").style.visibility="hidden";
+  document.getElementById("popUpTitle").textContent = "Leaderboard";
+  document.getElementById("leaderboard").style.display = "block";
+  document.getElementById("createDiv").style.display = "none";
+  document.getElementById("joinEvolution").style.display = "none";
+  getLeaderBoard("wins");
 }
 dragElement(document.getElementById("popUpMulti"));
 function dragElement(pop) {
@@ -73,7 +87,6 @@ function dragElement(pop) {
 
 
 async function getJoinableGames() {
-  console.log("ok")
   let receivedArray=[];
   try 
   {
@@ -91,8 +104,7 @@ async function getJoinableGames() {
   {
       console.error('Error fetching data:', error);
   }
-  
-  console.log(receivedArray);
+
   for(let i=0;i<receivedArray.length;i++)
   {
     if(receivedArray.length!=joinableGames.length)
@@ -124,4 +136,64 @@ async function getJoinableGames() {
     
   }
   //backGround();
+}
+
+async function getLeaderBoard(types) {
+  let receivedArray=[];
+  let type = "wins";
+  var dataSend = JSON.stringify({type:type});
+  try 
+  {
+      const response = await fetch('../back/leaderboard.php',
+      {
+        method: 'POST',
+        headers: 
+        {
+            'Content-Type': 'application/json',
+        },
+      body: dataSend,
+      });
+      if (!response.ok) 
+      {
+          throw new Error(`HTTP error! Status: ${response.status}`);
+      }
+      receivedArray = await response.json();
+  } 
+  catch (error) 
+  {
+      console.error('Error fetching data:', error);
+  }
+
+  console.log(receivedArray);
+  for(let i=0;i<receivedArray.length;i++)
+  {
+      if(receivedArray.length!=leaderboard.length)
+      {
+        leaderboard[i]= receivedArray[i];
+        const node = document.createElement("p");
+        let d=i+1;
+        // let name = joinableGames[i][0].slice(0, (joinableGames[i][0].length-4));
+        node.textContent = d+ "|Player : " +leaderboard[i][0]  + "  - Wins : "+leaderboard[i][1] + "  - score : "+leaderboard[i][2];
+        // //const textnode = document.createTextNode("player : " +joinableGames[i]);
+        // const butt = document.createElement("button");
+        // butt.textContent = "JOIN";
+        // butt.dataset.index = i; 
+        // //const textnbutt = document.createTextNode("Join");
+        // //butt.appendChild(textnbutt);
+        // butt.setAttribute("class", "popUpity");
+        // butt.addEventListener('click', function () 
+        // { 
+        //   console.log(butt.dataset.index);
+        //   console.log(joinableGames[i]);
+        //   window.location.href = '../back/checkUser.php?id='+joinableGames[i][0];
+        // });
+        // //butt.setAttribute("id", joinableGames[i]);
+        // //butt.addEventListener("onclick")
+        // //node.appendChild(textnode);
+        // node.appendChild(butt);
+        node.setAttribute("id", "popUpText");
+        document.getElementById("leaderboard").appendChild(node);
+      }
+      
+  }
 }
