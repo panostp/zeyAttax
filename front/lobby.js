@@ -7,12 +7,12 @@ let joinableGames=[];
 
 
 publicButt=document.getElementsByClassName("popUpbutton");
-document.getElementById("redButt").onclick = function(){document.getElementById("color").value = "0";document.getElementById("redButt").style.color="white";document.getElementById("blueButt").style.color="blue";}
-document.getElementById("blueButt").onclick = function(){document.getElementById("color").value = "1";document.getElementById("blueButt").style.color="white";document.getElementById("redButt").style.color="red";}
+document.getElementById("redButt").onclick = function(){document.getElementById("color").value = "1";document.getElementById("redButt").style.color="white";document.getElementById("blueButt").style.color="blue";}
+document.getElementById("blueButt").onclick = function(){document.getElementById("color").value = "0";document.getElementById("blueButt").style.color="white";document.getElementById("redButt").style.color="red";}
 
-publicButt[3].style.backgroundColor ="#370617";
-publicButt[2].onclick =function(){document.getElementById("hidden").value = "1";    publicButt[2].style.backgroundColor ="#370617"; publicButt[3].style.backgroundColor = "transparent"; } 
-publicButt[3].onclick =function(){document.getElementById("hidden").value = "0";    publicButt[3].style.backgroundColor ="#370617"; publicButt[2].style.backgroundColor = "transparent"; } 
+publicButt[3].style.backgroundColor ="#433069";
+publicButt[2].onclick =function(){document.getElementById("hidden").value = "1";    publicButt[2].style.backgroundColor ="#433069"; publicButt[3].style.backgroundColor = "transparent"; } 
+publicButt[3].onclick =function(){document.getElementById("hidden").value = "0";    publicButt[3].style.backgroundColor ="#433069"; publicButt[2].style.backgroundColor = "transparent"; } 
 function createGame(){
   document.getElementById("join").style.backgroundColor="transparent";
   document.getElementById("createGame").style.backgroundColor = "#370617";
@@ -82,6 +82,7 @@ async function getJoinableGames() {
       {
           throw new Error(`HTTP error! Status: ${response.status}`);
       }
+      //fixe the empty array
       receivedArray = await response.json();
       //console.log(receivedArray);
     //setPiece(receivedArray);
@@ -96,14 +97,13 @@ async function getJoinableGames() {
   {
     if(receivedArray.length!=joinableGames.length)
     {
-      
-      
       joinableGames[i]= receivedArray[i];
       const node = document.createElement("p");
-      node.textContent = "player : " +joinableGames[i][1];
+      let name = joinableGames[i][0].slice(0, (joinableGames[i][0].length-4));
+      node.textContent = "Game Name : " +name + "  - Player : "+joinableGames[i][1];
       //const textnode = document.createTextNode("player : " +joinableGames[i]);
       const butt = document.createElement("button");
-      butt.textContent = "Join";
+      butt.textContent = "JOIN";
       butt.dataset.index = i; 
       //const textnbutt = document.createTextNode("Join");
       //butt.appendChild(textnbutt);
@@ -112,7 +112,7 @@ async function getJoinableGames() {
       { 
         console.log(butt.dataset.index);
         console.log(joinableGames[i]);
-        window.location.href = '../back/checkUser.php?id='+joinableGames[i][0]+'&user='+joinableGames[i][1];
+        window.location.href = '../back/checkUser.php?id='+joinableGames[i][0];
       });
       //butt.setAttribute("id", joinableGames[i]);
       //butt.addEventListener("onclick")

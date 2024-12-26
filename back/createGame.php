@@ -22,7 +22,7 @@
             header("Location: ../front/lobby.php?error=".urlencode("You are already in a different game"));
             exit();
         }
-        if(isset($_POST['servname']) && strlen($_POST['servname'])<10 && strlen($_POST['servname'])>3)
+        if(isset($_POST['servname']) && strlen($_POST['servname'])<10 && strlen($_POST['servname'])>2 && preg_match('/^[a-zA-Z]+$/', $_POST['servname']))
         {
             $tablename=check($_POST['servname']);
             $randomNumber = strval(rand(1000, 9999));;
@@ -37,10 +37,15 @@
             {
                 //echo "Table 'Employees' created successfully.";
                 $public = $_POST['public'];
+                $red = "NONE";
+                if($_POST['color'] == 1)
+                {
+                    $red = $_POST['username'];
+                }
                 $temp = 0; 
-                $temp2=1;
-                $stmt = $conn->prepare("INSERT INTO lobby(id, player0, turn, prepPhase, public) VALUES(?, ?, ?, ?, ?)");
-                $stmt->bind_param("ssiii",$tablename, $_POST['username'], $temp, $temp2 , $public);
+                $temp2 = 1;
+                $stmt = $conn->prepare("INSERT INTO lobby(id, player0, red, turn, prepPhase, public) VALUES(?, ?, ?, ?, ?, ?)");
+                $stmt->bind_param("sssiii",$tablename, $_POST['username'], $red,  $temp, $temp2 , $public);
                 $stmt->execute(); 
                 $result = $stmt->get_result();
 
@@ -50,6 +55,7 @@
                 //$conn->close();
                 if (!$result) 
                 {
+                    $playerName = $_POST['username'];
                     include_once "../back/setUpGame.php";
                     header("Location: ../front/game.php?id=".urlencode($tablename));
                     exit();
@@ -65,11 +71,10 @@
         }
         else
         {
-            header("Location: ../front/lobby.php?error=".urlencode("game name should have between 3 to 10 charachters"));
+            header("Location: ../front/lobby.php?error=".urlencode("game name should have between 3 to 10 alphabetic charachters"));
             exit();
         }
         
-
         
 
 

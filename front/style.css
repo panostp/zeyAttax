@@ -213,3 +213,40 @@ input {
     cursor: pointer;
     background-color: #507162;
 }
+
+#top{
+    overflow: hidden;
+    background-color: #060b0c;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    vertical-align: middle; 
+    text-align: center;
+    z-index: 1;
+  }
+#top a {
+   
+    align-items: center;
+	justify-content: center;
+    display: inline-block;
+    color: #f2f2f2;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+    font-size: 30px;
+  }
+
+  #side{
+    z-index: 0;
+    background-color: #142c1a;
+    position: absolute;
+    left: 0;
+    width: 20%;
+    height: 100%;
+    vertical-align: middle; 
+    text-align: center;
+}
+#d12{
+    padding: 20px;
+    background-color: #2e473f;
+}

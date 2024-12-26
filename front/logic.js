@@ -7,6 +7,8 @@ let piecesArray=[]; //id, owner, unit
 // let placeRound=true;
 let from, to, move=false;
 let doAgain = true;
+let getNameOnce = true;
+let enemyName;
 
 // let turn=true;
 // let color, enemyColor;
@@ -33,7 +35,9 @@ setCanvasSize(600,600); //in case you need to change it
 //             console.error('Error fetching data:', error);
 //         }
 //   });
-  
+document.getElementById("uName").style.color = colorMe;
+document.getElementById("other").style.color = colorYou;
+document.getElementById("turn").style.color = "red";
 canvas.addEventListener('click', function(event){
     
     let mouseX = event.clientX - canvas.getBoundingClientRect().left;
@@ -58,10 +62,22 @@ canvas.addEventListener('click', function(event){
                 move =false;
                 to=i;
                 doAgain = false;
-                movePiece(from, to, true); 
+                
                // movePiecePlacementRound(from, to, true);
                 ////////////////////
                 //giveBoardState(piecesArray[from].id, piecesArray[to].id);
+
+
+
+                //pollServer();
+                makeMove(from,to);
+
+
+
+                //movePiece(from, to, true); 
+
+
+
                 ///////////////////
                 //movePiecePlacementRound(from, to);
             }
@@ -82,7 +98,7 @@ canvas.addEventListener('click', function(event){
 // getColor();
 drawBoard();
 // getBoardState();
-pollServer();
+//pollServer("kati", "allo");
 //--------------------importand--------------------------------
 // let intervalID;
 // if(!start)
@@ -112,7 +128,7 @@ function drawBoard(){
     let rectWidth = canWidth/10;
     let count=0;
     ctx.beginPath();
-    if(color=="red")
+    if(true)
     {
         for(let i=0; i<canHeight; i+=rectHeight)
         {
@@ -146,20 +162,23 @@ function drawBoard(){
     }
     
    
-    for(let i=0; i<count/2; i++)
+    /*for(let i=0; i<count/2; i++)
     {
-        placePieces(i, "red");
+        placePieces(i, colorMe);
         piecesArray[i].id = i;
         piecesArray[i].owner = "player";
         piecesArray[i].unit = "PAWN";
         //console.log(piecesArray[i].owner)
         //placePieceBoard("10", "red", i);
         
-    }
+    }*/
+    pollServer("giveBoard");
+    
 }
-async function pollServer(from, to) {
-    var dataSend = JSON.stringify({ tableID: tableID, playerName:playerName , from:from, to:to });
-    const response= await fetch('../back/makeMove.php', 
+async function makeMove(from, to) {
+    console.log("apo "+from+ " sto "+to);
+    var dataSend = JSON.stringify({ tableID: tableID, playerName:playerName , from:from, to:to});
+    const response= await fetch('../back/serverMove.php', 
     {
         method: 'POST',
         headers: 
@@ -173,9 +192,174 @@ async function pollServer(from, to) {
         throw new Error(`HTTP error? OH NOOOO Status: ${response.status}`);
     }
     let dataRespond = await response.json();
-    console.log(dataRespond);
+    if(dataRespond['type']=="lligal")
+    {
+        //console.log(dataRespond['type']);
+        document.getElementById("turn").style.color =colorYou;
+        document.getElementById("turn").textContent = "opponents turn"; 
+        //console.log(dataRespond['data']);
+        piecesArray = dataRespond['data'];
+        movePiece(from, to, true); 
+        
+        for(let i=0;i<100;i++)
+        {
+            clearPieceBoard(i); 
+            setPiece(i);
+        }
+        
+        pollServer();
+    }
+    else if(dataRespond['type']=="spawn")
+    {
+        piecesArray = dataRespond['data'];
+        //movePiece(from, to, true); 
+        document.getElementById("turn").style.color =colorYou;
+        document.getElementById("turn").textContent = "opponents turn";
+        
+        for(let i=0;i<100;i++)
+        {
+            clearPieceBoard(i); 
+            setPiece(i);
+        }
+        
+        pollServer();
+    }
+    else if(dataRespond['type']=="illigal")
+    {
+        piecesArray = dataRespond['data'];
+   
+        for(let i=0;i<100;i++)
+        {
+            clearPieceBoard(i); 
+            setPiece(i);
+            // if(piecesArray[i].byWho!='NONE' && piecesArray[i].byWho!=ours.textContent)
+            // {
+            //     document.getElementById("other").textContent=piecesArray[i].byWho;
+            // }
+        }
+        //makeMove(from, to);
+        //return false;
+    }
+    else if(dataRespond['type']=="opa")
+    {
+        piecesArray = dataRespond['data'];
+        console.log("OPAAA");
+        for(let i=0;i<100;i++)
+        {
+            clearPieceBoard(i); 
+            setPiece(i);
+                // if(piecesArray[i].byWho!='NONE' && piecesArray[i].byWho!=ours.textContent)
+                // {
+                //     document.getElementById("other").textContent=piecesArray[i].byWho;
+                // }
+        }
+            //makeMove(from, to);
+            //return false;
+    }
+    
 }
+async function pollServer(type) {
+    type = type || "NULL";
+    var dataSend = JSON.stringify({ tableID: tableID, playerName:playerName , type:type});
+    const response= await fetch('../back/serverPoll.php', 
+    {
+        method: 'POST',
+        headers: 
+        {
+            'Content-Type': 'application/json',
+        },
+    body: dataSend,
+    });
+    if (!response.ok) 
+    {
+        throw new Error(`HTTP error? OH NOOOO Status: ${response.status}`);
+    }
+    let dataRespond = await response.json();
+    if(dataRespond['type']=="boardState")
+    {
+       // console.log(dataRespond['data']);
 
+        //======================
+        piecesArray = dataRespond['data'];
+   
+        for(let i=0;i<100;i++)
+        {
+            clearPieceBoard(i); 
+            setPiece(i);
+            // if(piecesArray[i].byWho!='NONE' && piecesArray[i].byWho!=ours.textContent)
+            // {
+            //     document.getElementById("other").textContent=piecesArray[i].byWho;
+            // }
+        }
+        pollServer();
+    }
+    else if(dataRespond['type']=="play")
+    {
+        document.getElementById("turn").style.color = "red";
+        document.getElementById("turn").textContent = "your turn";
+       
+        piecesArray = dataRespond['data'];
+        if(getNameOnce)
+            getName();
+        for(let i=0;i<100;i++)
+        {
+            clearPieceBoard(i); 
+            setPiece(i);
+            // if(piecesArray[i].byWho!='NONE' && piecesArray[i].byWho!=ours.textContent)
+            // {
+            //     document.getElementById("other").textContent=piecesArray[i].byWho;
+            // }
+        }
+        //pollServer();
+    }
+    /*else if(dataRespond['type']=="lligal")
+    {
+        console.log(dataRespond['type']);
+        //console.log(dataRespond['data']);
+        piecesArray = dataRespond['data'];
+    }
+    else if(dataRespond['type']=="illigal")
+    {
+        piecesArray = dataRespond['data'];
+   
+        for(let i=0;i<100;i++)
+        {
+            clearPieceBoard(i); 
+            setPiece(i);
+            // if(piecesArray[i].byWho!='NONE' && piecesArray[i].byWho!=ours.textContent)
+            // {
+            //     document.getElementById("other").textContent=piecesArray[i].byWho;
+            // }
+        }
+        //return false;
+    }*/
+    else if(dataRespond['type']=="timeout")
+    {
+        console.log("EXASE APO XRONO");
+    }
+    
+}
+//=============
+async function getName() {
+    var dataSend = JSON.stringify({ tableID: tableID, playerName:playerName });
+    const response= await fetch('../back/getMeTheName.php', 
+    {
+        method: 'POST',
+        headers: 
+        {
+            'Content-Type': 'application/json',
+        },
+    body: dataSend,
+    });
+    if (!response.ok) 
+    {
+        throw new Error(`HTTP error? OH NOOOO Status: ${response.status}`);
+    }
+    let dataRespond = await response.json();
+    enemyName = dataRespond;
+    document.getElementById("other").textContent = enemyName;
+    getNameOnce = false;
+}
 function placePieces(i, color){
     ctx.beginPath();
    // let pos = {x:board[i].x+board[i+1].x/2, y:board[i].y};
@@ -201,81 +385,6 @@ function placePieces(i, color){
     // ctx.globalCompositeOperation='source-over';
     // ctx.stroke();
 }
-async function getBoardState() {
-    let receivedArray=[];
-    try 
-    {
-        const response = await fetch('../back/giveBoardState.php');
-        if (!response.ok) 
-        {
-            throw new Error(`HTTP error! Status: ${response.status}`);
-        }
-        receivedArray = await response.json();
-        //console.log(receivedArray);
-      //setPiece(receivedArray);
-    } 
-    catch (error) 
-    {
-        console.error('Error fetching data:', error);
-    }
-
-    piecesArray = receivedArray;
-   
-    for(let i=0;i<100;i++)
-    {
-        clearPieceBoard(i); 
-        setPiece(i);
-        if(piecesArray[i].byWho!='NONE' && piecesArray[i].byWho!=ours.textContent)
-        {
-            document.getElementById("other").textContent=piecesArray[i].byWho;
-        }
-    }
-    backGround();
-}
-/*async function giveBoardState(fromPiece, toPiece){
-    turn=true;
-    var board = JSON.stringify({ from: fromPiece, to:toPiece });
-    const response= await fetch('../back/movePiece.php', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: board,
-        });
-        if (!response.ok) 
-        {
-            throw new Error(`HTTP error! Status: ${response.status}`);
-        }
-        let data = await response.json();
-        if(data.type=="OK")
-        {
-            turn = false;
-            
-            getBoardState();
-            pollServer();
-        }
-        else if(data.type=="fight")
-        {
-            document.getElementById("turn").textContent = "Enemy's Turn";
-            getBoardState();
-            showFight(data.attck, data.deff);
-            if(data.won=='attck')
-                deadpool(data.deff);
-            setTimeout(pollServer, 4000);
-        }
-        else if(data.type=="iligal")
-        {
-            getBoardState();
-            console.log("try again");
-        }
-        else if(data.type=="over")
-        {
-            //console.log("we won!");
-            endGame("You Won!");
-            movePiecePlacementRound(from, to, false);
-            
-        }
-}*/
 function placePieceBoard(piece ,player1, i){
     ctx.font = "30px Open Sans";
     ctx.textBaseline ="middle";
@@ -319,7 +428,9 @@ function colorGrid(i){
 function animatePieceIdle(i){
     let startColor;
     let endColor ; 
-    if(piecesArray[i].owner=="player")
+    if(piecesArray[i].byWho!=playerName)
+        return;
+    if(colorMe=="red")
     {
         startColor = [255, 0, 0];
         endColor = [150, 0 ,0];
@@ -370,28 +481,16 @@ function animatePieceIdle(i){
         }
     }
     requestAnimationFrame(animate);
-    
-        
-    //=============================
-//     ctx.beginPath();
-//    // let pos = {x:board[i].x+board[i+1].x/2, y:board[i].y};
-//     ctx.arc(squareArray[i].x, squareArray[i].y, 25, 0, 2 * Math.PI);
-//     ctx.fillStyle = color;
-//     ctx.fill();
-//     ctx.lineWidth = 3;
-//     ctx.strokeStyle = color;
-//     ctx.stroke();
 }
 function setPiece(i){
     //let units = piecesArray[i];
     //let controller = piecesArray.player;
     let piece = piecesArray[i].unit;
-    let controller = piecesArray[i].owner;
-    let temp;
-    if(controller = "player")
-        color = "red";
+    let tempColo ;
+    if(piecesArray[i].byWho==playerName || piecesArray[i].byWho == colorMe)
+        tempColo =colorMe;
     else
-        color = "blue";
+        tempColo=colorYou;
     switch(piece)
     {
         case "mystery":
@@ -400,8 +499,8 @@ function setPiece(i){
         case "BLOCK":
             blocked(i);
             break;
-        case "PAWN":
-            placePieces(i,color);
+        case "pawn":
+            placePieces(i,tempColo);
             break;
         default:
             //placePieceBoard("ERROR" ,true, i);
@@ -411,7 +510,7 @@ function setPiece(i){
 
 }
 function movePiece(from, to, isLegal){
-    if(piecesArray[from].owner==piecesArray[to].owner)
+    if(piecesArray[from].byWho==piecesArray[to].byWho)
     {
         console.log("oxi");
     }
@@ -419,9 +518,9 @@ function movePiece(from, to, isLegal){
     {
         clearPieceBoard(to);
         clearPieceBoard(from);
-        let temp=piecesArray[from];
-        piecesArray[from] = piecesArray[to];
-        piecesArray[to] = temp;
+        // let temp=piecesArray[from];
+        // piecesArray[from] = piecesArray[to];
+        // piecesArray[to] = temp;
         //piecesArray[from].owner = piecesArray[to].owner;
         setPiece(to);
         setPiece(from);
@@ -454,7 +553,7 @@ function movePiecePlacementRound(from, to, bool){
         //piecesArray[to].unit = temp;
         //setPiece(to);
         setPiece(from);
-        placePieces(i, "red");
+        placePieces(i, colorMe);
     }
     else
     {

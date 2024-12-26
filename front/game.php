@@ -5,11 +5,27 @@ if (!isset($_GET['id'])) {
     exit();
     
 }
-
-
-
 include_once "../back/validateLogin.php";
 include_once '../back/inactive.php';
+$dbname = "ataxx";
+include "../back/connect.php";
+$stmt = $conn->prepare("SELECT player0, player1  FROM lobby WHERE  id = ? ");
+$stmt->bind_param("s",  $_GET['id']);
+$stmt->execute(); 
+$result = $stmt->get_result();
+$row = mysqli_fetch_assoc($result);
+if(isset($row['player1']) )
+{
+    if($row['player0']!=$_SESSION['username'] && $row['player1']!=$_SESSION['username'])
+    {
+        header("Location: ../back/checkUser.php?id=".urlencode($_GET['id']));
+    }
+}
+
+
+
+
+
 //include_once "../back/boardSetUp.php";
 
 //include_once "../back/setUpGame.php";
@@ -19,32 +35,29 @@ include_once '../back/inactive.php';
 <html lang="en">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="styleNew.css">
     <title>Ataxx</title>
 </head>
 <body>
     <div id="top">    
         <a id="uName"><?php echo $_SESSION['username']?></a> 
         <a>vs</a>
-        <a id="other"><?php
+        <a id="other">No one<?php
 if (isset($_GET['user'])) {
-    $user = $_GET['user'];
-    echo htmlspecialchars($user);
+    //$user = $_GET['user'];
+    echo htmlspecialchars($_GET['user']);
 }
 ?></a>
     </div>
     <div id="side">
-        <h1 id="color" style="visibility: hidden"><?php echo $_SESSION['color'] ?></h1>
         <div id="d12">
         <h1 id="turn">prep phase</h1>
         </div>
-        <h1>Dead Enemy Units:</h1>
-        <h2 id="deadUnits"> </h2>
     </div>
     
         <div id="war" width="600" height="400">
@@ -75,10 +88,35 @@ if (isset($_GET['user'])) {
             
         }
     </script> 
-    <div id="ready">
-        <button id="start" onclick="hideThis()"> READY </button>
-    </div>
+
     <script>
+
+        const colorMe = "<?php
+        $dbname = "ataxx";
+        include "../back/connect.php";  
+        $stmt = $conn->prepare("SELECT red  FROM lobby WHERE  id = ? ");
+        $stmt->bind_param("s",  $_GET['id']);
+        $stmt->execute(); 
+        $result = $stmt->get_result();
+        
+        if(mysqli_num_rows($result) > 0)
+        {
+            $row = mysqli_fetch_assoc($result);
+            if($row['red']==  $_SESSION['username'])
+            {
+                echo 'red';
+            }
+            else
+            {
+                echo 'blue';
+            }
+        }
+        ?>" ;
+        let colorYou;
+        if(colorMe=="red")
+            colorYou="blue";
+        else
+            colorYou="red";
         const tableID = "<?php echo $_GET['id']; ?>";
         const playerName =  "<?php echo $_SESSION['username']; ?>"
     </script>

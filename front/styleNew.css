@@ -161,7 +161,7 @@ h2 {
     font-size: large;
     background-color: transparent;
     border: none;
-    border-radius: 2px;
+    /*border-radius: 2px;*/
     color:white;
     padding: 20px;
     display: flex;
@@ -268,11 +268,11 @@ h2 {
   .popUpity{
     font-size: medium;
     background-color:transparent;
-    position: relative;
+    position: absolute;
     border: none;
     border-radius: 0px;
     color:rgb(31, 34, 90);
-    left: 60%;
+    right: 10%;
     font-family: "Press Start 2P", system-ui;
   }
   .popUpity:hover{
@@ -306,3 +306,103 @@ h2 {
   #blueButt:hover{
     cursor: pointer;
   }
+  #top{
+    font-family: "Press Start 2P", system-ui;
+    overflow: hidden;
+    background-color: #060b0c;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    vertical-align: middle; 
+    text-align: center;
+    z-index: 1;
+  }
+#top a {
+  font-family: "Press Start 2P", system-ui;
+    align-items: center;
+	justify-content: center;
+    display: inline-block;
+    color: #f2f2f2;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+    font-size: 30px;
+  }
+
+  #side{
+    z-index: 0;
+    background-color: #142c1a;
+    position: absolute;
+    left: 0;
+    width: 20%;
+    height: 100%;
+    vertical-align: middle; 
+    text-align: center;
+}
+#d12{
+    padding: 20px;
+    background-color: #2e473f;
+}
+
+#drawing-board{
+  height: 600px;
+  width: 600px;
+  background-color: #acb829;
+  position:absolute;
+  left: 30%;
+  top: 10%;
+
+}
+#drawing-board:hover{
+  cursor: pointer;
+
+}
+#war{
+  display:none;
+  position: fixed;
+  background-color: #a15758;
+  width: 600px;
+  height: 400px;
+  left: 30%;
+  top: 20%;
+  align-items: center;
+justify-content: center;
+  
+}
+#attacer{
+  align-items: left;
+justify-content: left;
+  font-size: 100px;
+  top: 40%;
+  left: 20%;
+}
+#deff{
+  align-items: right;
+justify-content: right;
+  font-size: 100px;
+  top: 40%;
+  right: 20%;
+}
+#ready{
+  width: auto;
+  top: 40%;
+padding: 30px;
+background: transparent;
+border-radius: 15px;
+  right: 10%;
+  position: absolute;
+  align-items: right;
+justify-content: right;
+}
+#start{
+  right: 0px;
+  position: relative;
+  font-size: large;
+  background-color: #1e2550;
+  border: none;
+  border-radius: 2px;
+  color:white;
+  padding: 50px;
+  font-size: large;
+}
+

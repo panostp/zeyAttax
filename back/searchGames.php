@@ -12,6 +12,8 @@
     if(mysqli_num_rows($result)<1)
     {
         //echo json_encode("yall suck");
+        $temp=[];
+        echo json_encode($temp);
         exit();
     }
     else

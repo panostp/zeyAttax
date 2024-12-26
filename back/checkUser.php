@@ -6,7 +6,7 @@
     if (isset($_GET['id']) /*&& isset($_GET['user'])*/)  
     {
         $id = $_GET['id'];
-        $user = $_GET['user'];
+        //$user = $_GET['user'];
        
         if (empty($_SESSION['username']))
         {
@@ -32,15 +32,51 @@
             exit();
         }
 
-
-        $stmt = $conn->prepare("UPDATE  lobby SET player1 = ? , public = ? WHERE id = ? ");
-        $stmt->bind_param("sis",$player1, $public, $id);
+        $tempoura = 0;
+        $stmt = $conn->prepare("UPDATE  lobby SET player1 = ? , public = ?, prepPhase = ? WHERE id = ? ");
+        $stmt->bind_param("siis",$player1, $public, $tempoura, $id);
         $stmt->execute(); 
+        
+        $stmt = $conn->prepare("SELECT red FROM  lobby WHERE id = ? ");
+        $stmt->bind_param("s", $id);
+        $stmt->execute(); 
+        $result = $stmt->get_result();
+        $row = mysqli_fetch_assoc($result);
 
+        $stmt = $conn->prepare("SELECT player0 FROM lobby WHERE id = ? ");
+        $stmt->bind_param("s",$id);
+        $stmt->execute(); 
+        $result = $stmt->get_result();
+        $temp = mysqli_fetch_assoc($result);
+        $player0 = $temp['player0'];
+        //
+        if($row['red'] == "NONE") //player1 einai kokkinos
+        {
+            //=========
+            $stmt = $conn->prepare("UPDATE lobby SET red = ? WHERE id = ? ");
+            $stmt->bind_param("ss",$player1, $id);
+            $stmt->execute(); 
+            $stmt = $conn->prepare("UPDATE $id SET byWho = ? WHERE byWho = 'red' ");
+            $stmt->bind_param("s",$player1);
+            $stmt->execute(); 
+            $stmt = $conn->prepare("UPDATE $id SET byWho = ? WHERE byWho = 'blue' ");
+            $stmt->bind_param("s",$player0);
+            $stmt->execute(); 
 
+        }
+        else
+        {
+            $stmt = $conn->prepare("UPDATE $id SET byWho = ? WHERE byWho = 'blue' ");
+            $stmt->bind_param("s",$player1);
+            $stmt->execute(); 
+            $stmt = $conn->prepare("UPDATE $id SET byWho = ? WHERE byWho = 'red' ");
+            $stmt->bind_param("s",$player0);
+            $stmt->execute(); 
 
+        }
 
         header("Location: ../front/game.php?id=".urlencode($id)."&user=".urlencode($player1));
+        exit();
         //echo htmlspecialchars($user);
     }
     else
