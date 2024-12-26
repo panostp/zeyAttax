@@ -86,7 +86,7 @@ canvas.addEventListener('click', function(event){
                 move =true;
                 //from={position:{x:squareArray[i].x, y:squareArray[i].y}, player:piecesArray.player[i]};
                 //if(start)
-                    //showLegalMoves(i);
+                showLegalMoves(i);
                 from=i;
             }
         }
@@ -312,27 +312,19 @@ async function pollServer(type) {
         }
         //pollServer();
     }
-    /*else if(dataRespond['type']=="lligal")
+    else if(dataRespond['type']=="lost")
     {
-        console.log(dataRespond['type']);
-        //console.log(dataRespond['data']);
-        piecesArray = dataRespond['data'];
+        document.getElementById("gameOver").style.display='inline-flex';
+        document.getElementById("gameOver").style.zIndex = '10';
+
     }
-    else if(dataRespond['type']=="illigal")
+    else if(dataRespond['type']=="gameOver")
     {
-        piecesArray = dataRespond['data'];
-   
-        for(let i=0;i<100;i++)
-        {
-            clearPieceBoard(i); 
-            setPiece(i);
-            // if(piecesArray[i].byWho!='NONE' && piecesArray[i].byWho!=ours.textContent)
-            // {
-            //     document.getElementById("other").textContent=piecesArray[i].byWho;
-            // }
-        }
-        //return false;
-    }*/
+        document.getElementById("gameOver").style.display='inline-flex';
+        document.getElementById("gameOver").style.zIndex = '10';
+        document.getElementById("gameOverText").textContent= "YOU WON!";
+    
+    }
     else if(dataRespond['type']=="timeout")
     {
         console.log("EXASE APO XRONO");
@@ -369,21 +361,6 @@ function placePieces(i, color){
     ctx.lineWidth = 3;
     ctx.strokeStyle = color;
     ctx.stroke();
-
-
-
-    // ctx.font = "30px Open Sans";
-    // ctx.textBaseline ="middle";
-    // ctx.fillStyle = player1;
-    // ctx.beginPath();
-    // ctx.roundRect(board[i].x +10, board[i].y+10 , 40, 40, [10,10,0,0]);
-    // ctx.fill();
-    // ctx.stroke();
-    // ctx.fillStyle = "white";
-    // let offset=ctx.measureText(piece).width;
-    // ctx.fillText(piece, squareArray[i].x-offset/2, squareArray[i].y);
-    // ctx.globalCompositeOperation='source-over';
-    // ctx.stroke();
 }
 function placePieceBoard(piece ,player1, i){
     ctx.font = "30px Open Sans";
@@ -561,5 +538,81 @@ function movePiecePlacementRound(from, to, bool){
         clearPieceBoard(from);
         setPiece(to);
         setPiece(from);
+    }
+}
+function placeLegal(i){
+    if(piecesArray[i].byWho!="NONE")
+    {
+        return;
+    }
+    /*
+    ctx.font = "30px Press Start 2P";
+    ctx.textBaseline ="middle";
+    ctx.fillStyle = colorMe;
+    let offset=ctx.measureText("X").width;
+    ctx.fillText("X", squareArray[i].x-offset/2, squareArray[i].y);
+    ctx.stroke();
+    */
+
+    ctx.beginPath();
+    ctx.arc(squareArray[i].x, squareArray[i].y, 10, 0, 2 * Math.PI);
+    ctx.fillStyle = "black";
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = "black";
+    ctx.fill();
+    ctx.stroke();
+}
+
+function showLegalMoves(i){
+    if(piecesArray[i].byWho!=playerName)
+        return;
+    let index =i-2;
+    let tens = Math.floor(i/10);
+    console.log("tens 1 = "+ tens)
+    for(let x=0;x<5;x++)
+    {
+        if(Math.floor(index/10)== tens && index>=0 && index<100)
+        {
+            console.log("tens 2 = "+ Math.floor(index/10));
+            placeLegal(index);
+        }
+        index++;
+        
+    }
+    index = i-11;
+    let temp = i-10;
+    for(let j=0;j<2;j++)
+    {
+        tens = Math.floor(temp/10);
+        for(let x=0;x<3;x++)
+        {
+                
+            if(Math.floor(index/10)== tens && index>=0 && index<100)
+            {
+                placeLegal(index);
+            }
+            index++;
+                    
+        }
+        index = i+9;
+        temp = i+10;
+    }
+    index = i-22;
+    temp = i-20;
+    for(let j=0;j<2;j++)
+    {
+        tens = Math.floor(temp/10);
+        for(let x=0;x<3;x++)
+        {
+                    
+            if(Math.floor(index/10)== tens && index>=0 && index<100 )
+            {
+                placeLegal(index);
+            }
+            index+=2;
+                        
+        }
+        index = i+18;
+        temp = i+20;
     }
 }

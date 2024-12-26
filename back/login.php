@@ -34,12 +34,12 @@ if (isset($_POST['username']) && isset($_POST['password']))
 
 	if (empty($username))
     {
-		header("Location: ../front/index.php?error=User Name is required");
+		header("Location: ../front/index.php?error=".urlencode("User Name is required"));
 	    exit();
 	}
     else if(empty($pass))
     {
-        header("Location: ../front/index.php?error=Password is required");
+        header("Location: ../front/index.php?error=".urlencode("Password is required"));
 	    exit();
 	}
     else
@@ -71,13 +71,13 @@ if (isset($_POST['username']) && isset($_POST['password']))
             }
             else
             {
-				header("Location: ../front/index.php?error=Incorect User name or password");
+				header("Location: ../front/index.php?error=".urlencode("Incorect User name or password"));
 		        exit();
 			}
 		}
         else
         {
-			header("Location: ../front/index.php?error=Incorect User name or password");
+			header("Location: ../front/index.php?error=".urlencode("Incorect User name or password"));
 	        exit();
 		}
 	}

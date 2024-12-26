@@ -60,10 +60,8 @@ if (isset($_GET['user'])) {
         </div>
     </div>
     
-        <div id="war" width="600" height="400">
-                <a id="attacer"></a>
-                <a id="vs" style="font-size: 50px";>VS</a>
-                <a id="deff"></a>
+        <div id="gameOver" width="600" height="400">
+                <a id="gameOverText">You Lost:(</a>
             </div>
     <div id ="container">
         <canvas id="drawing-board"  width="600" height="600"></canvas>

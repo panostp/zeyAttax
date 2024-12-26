@@ -7,13 +7,60 @@ header('Content-Type: application/json');
 
 
 function returnBoard($conn, $tableName, $type){
+    global $playerName;
+    global $tableName;
     $stmt = $conn->prepare("SELECT * FROM $tableName");
     $stmt->execute(); 
     $result = $stmt->get_result();
     $boardInfo = array();
+    $emptySquares = 0; //change
+    $controlled = 0;
+    $enemy=0;
+    $enemyName="";
     while($row = mysqli_fetch_array($result, MYSQLI_ASSOC))
     {
         $boardInfo[]= $row;
+        if($row['byWho']=="NONE")
+            $emptySquares++;
+        else if($row['byWho']==$playerName)
+            $controlled++;
+        else if($row['byWho']!="BLOCKED")
+        {
+            $enemy++;
+            $enemyName = $row['byWho'];
+        }
+            
+    }
+    if($emptySquares==0)
+    {
+        if($controlled>$enemy)//i won 
+        {
+            $playerName = $enemyName; //change the $type in updateLeaderboard
+            include_once "./updateLeaderboard.php";
+            echo json_encode([
+                'type' => "gameOver",
+                'data' => $boardInfo
+            ]);
+            exit();
+        }
+        else
+        {
+            include_once "./updateLeaderboard.php";
+            echo json_encode([
+                'type' => "lost",
+                'data' => NULL
+            ]);
+            exit();
+        }
+    }
+    if(($controlled==0) && $type!="boardState") //check for most squares
+    {
+        include_once "./updateLeaderboard.php";
+        echo json_encode([
+            'type' => "lost",
+            'data' => NULL
+        ]);
+        exit();
     }
     echo json_encode([
         'type' => $type,
@@ -58,6 +105,14 @@ while (true)
     $stmt->bind_param("s",$tableName);
     $stmt->execute(); 
     $result = $stmt->get_result();
+    if(mysqli_num_rows($result) <1)
+    {
+        echo json_encode([
+            'type' => "gameOver",
+            'data' => NULL
+        ]);
+        exit();
+    }
     $row = mysqli_fetch_assoc($result);
     if($row['turn']==$turn && $row['prepPhase']==0)//paikse
     {
