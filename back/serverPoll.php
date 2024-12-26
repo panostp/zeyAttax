@@ -15,21 +15,50 @@ function returnBoard($conn, $tableName, $type){
     $boardInfo = array();
     $emptySquares = 0; //change
     $controlled = 0;
+    $enemy=0;
+    $enemyName="";
     while($row = mysqli_fetch_array($result, MYSQLI_ASSOC))
     {
         $boardInfo[]= $row;
         if($row['byWho']=="NONE")
             $emptySquares++;
-        if($row['byWho']==$playerName)
+        else if($row['byWho']==$playerName)
             $controlled++;
-
+        else if($row['byWho']!="BLOCKED")
+        {
+            $enemy++;
+            $enemyName = $row['byWho'];
+        }
+            
+    }
+    if($emptySquares==0)
+    {
+        if($controlled>$enemy)//i won 
+        {
+            $playerName = $enemyName; //change the $type in updateLeaderboard
+            include_once "./updateLeaderboard.php";
+            echo json_encode([
+                'type' => "gameOver",
+                'data' => $boardInfo
+            ]);
+            exit();
+        }
+        else
+        {
+            include_once "./updateLeaderboard.php";
+            echo json_encode([
+                'type' => "lost",
+                'data' => NULL
+            ]);
+            exit();
+        }
     }
     if(($controlled==0) && $type!="boardState") //check for most squares
     {
         include_once "./updateLeaderboard.php";
         echo json_encode([
             'type' => "lost",
-            'data' => $boardInfo
+            'data' => NULL
         ]);
         exit();
     }
