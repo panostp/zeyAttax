@@ -23,6 +23,7 @@ if (!empty($_SESSION['username']))
 	<title>LOGIN</title>
 </head>
 <body>
+	<div id="intro"><a>ATAXX</a></div>
 	<div id="containerLog">
 		<form id="signIN" action="../back/login.php" method="post">
 			<h2>LOGIN</h2>
@@ -77,5 +78,6 @@ if (!empty($_SESSION['username']))
 			document.getElementById("signUP").style.display="none";
 		}
 	</script> 
+	<script src="./index.js"></script> 
 </body>
 </html>

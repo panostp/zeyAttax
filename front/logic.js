@@ -1,5 +1,11 @@
 const canvas = document.getElementById('drawing-board');
+const canvasAnimation = document.getElementById('animation');
+
+
 const ctx = canvas.getContext('2d');
+
+const ctb = canvasAnimation.getContext('2d');
+
 let squareArray=[];
 let board=[];
 let piecesArray=[]; //id, owner, unit
@@ -70,8 +76,9 @@ canvas.addEventListener('click', function(event){
 
 
                 //pollServer();
+                
                 makeMove(from,to);
-
+                //canvasAnimation.style.display="none";
 
 
                 //movePiece(from, to, true); 
@@ -199,6 +206,7 @@ async function makeMove(from, to) {
         document.getElementById("turn").textContent = "opponents turn"; 
         //console.log(dataRespond['data']);
         piecesArray = dataRespond['data'];
+        await animateMove(from,to);
         movePiece(from, to, true); 
         
         for(let i=0;i<100;i++)
@@ -215,7 +223,7 @@ async function makeMove(from, to) {
         //movePiece(from, to, true); 
         document.getElementById("turn").style.color =colorYou;
         document.getElementById("turn").textContent = "opponents turn";
-        
+        animateMove(from,to);
         for(let i=0;i<100;i++)
         {
             clearPieceBoard(i); 
@@ -315,14 +323,16 @@ async function pollServer(type) {
     else if(dataRespond['type']=="lost")
     {
         document.getElementById("gameOver").style.display='inline-flex';
-        document.getElementById("gameOver").style.zIndex = '10';
+        document.getElementById("gameOver").style.zIndex = '102';
+        console.log("exasa");
 
     }
     else if(dataRespond['type']=="gameOver")
     {
         document.getElementById("gameOver").style.display='inline-flex';
-        document.getElementById("gameOver").style.zIndex = '10';
+        document.getElementById("gameOver").style.zIndex = '102';
         document.getElementById("gameOverText").textContent= "YOU WON!";
+        console.log("kerdisa");
     
     }
     else if(dataRespond['type']=="timeout")
@@ -417,7 +427,7 @@ function animatePieceIdle(i){
         startColor = [0, 0, 255];
         endColor = [0, 0 ,100];
     }
-    let duration = 2000; 
+    let duration = 1000; 
     let startTime;
 
     function lerp(start, end, t) {
@@ -458,6 +468,53 @@ function animatePieceIdle(i){
         }
     }
     requestAnimationFrame(animate);
+}
+function animateMove(from, to){
+    return new Promise((resolve) => {
+
+    let duration = 200; 
+    let startTime;
+    let pos0 = squareArray[from];
+    let pos1 = squareArray[to];
+    let currentX = pos0.x;
+    let currentY = pos0.y;
+    let size =5;
+    canvasAnimation.style.zIndex = "101";
+    canvasAnimation.style.display = "block";
+    function animate(timestamp) {
+        if (!startTime) 
+            startTime = timestamp;
+        const elapsed = timestamp - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        currentX = pos0.x + (pos1.x - pos0.x) * progress;
+        currentY = pos0.y + (pos1.y - pos0.y) * progress;
+        size = size +(30-size)*progress;
+       // const color = interpolateColor(startColor, endColor, progress);
+       
+       ctb.clearRect(0, 0, canvasAnimation.width, canvasAnimation.height);
+       ctb.beginPath();
+       ctb.arc(currentX, currentY, size, 0, 2 * Math.PI);
+       ctb.fillStyle = colorMe;
+       ctb.lineWidth = 3;
+       ctb.strokeStyle = colorMe;
+       ctb.fill();
+       ctb.stroke();
+        if (progress < 1) 
+        {
+            requestAnimationFrame(animate);
+            
+        }
+        else
+        {
+            canvasAnimation.style.zIndex = "-1";
+            canvasAnimation.style.display = "none";
+            resolve();
+            
+        }
+    }
+
+    requestAnimationFrame(animate);
+    });
 }
 function setPiece(i){
     //let units = piecesArray[i];
@@ -512,48 +569,11 @@ function movePiece(from, to, isLegal){
     }
 
 }
-function movePiecePlacementRound(from, to, bool){
-    //if(piecesArray[from].byWho==piecesArray[to].byWho)
-    // if((start &&  (piecesArray[to].byWho == piecesArray[from].byWho)))
-    // {
-    //     clearPieceBoard(to);
-    //     clearPieceBoard(from);
-    //     setPiece(to);
-    //     setPiece(from);
-    // }
-    if(bool)
-    {
-        clearPieceBoard(to);
-        clearPieceBoard(from);
-        //let temp=piecesArray[from].unit;
-        //piecesArray[from].unit = piecesArray[to].unit;
-        //piecesArray[to].unit = temp;
-        //setPiece(to);
-        setPiece(from);
-        placePieces(i, colorMe);
-    }
-    else
-    {
-        clearPieceBoard(to);
-        clearPieceBoard(from);
-        setPiece(to);
-        setPiece(from);
-    }
-}
 function placeLegal(i){
     if(piecesArray[i].byWho!="NONE")
     {
         return;
     }
-    /*
-    ctx.font = "30px Press Start 2P";
-    ctx.textBaseline ="middle";
-    ctx.fillStyle = colorMe;
-    let offset=ctx.measureText("X").width;
-    ctx.fillText("X", squareArray[i].x-offset/2, squareArray[i].y);
-    ctx.stroke();
-    */
-
     ctx.beginPath();
     ctx.arc(squareArray[i].x, squareArray[i].y, 10, 0, 2 * Math.PI);
     ctx.fillStyle = "black";

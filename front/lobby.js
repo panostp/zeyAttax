@@ -172,25 +172,7 @@ async function getLeaderBoard(types) {
         leaderboard[i]= receivedArray[i];
         const node = document.createElement("p");
         let d=i+1;
-        // let name = joinableGames[i][0].slice(0, (joinableGames[i][0].length-4));
-        node.textContent = d+ "|Player : " +leaderboard[i][0]  + "  - Wins : "+leaderboard[i][1] + "  - score : "+leaderboard[i][2];
-        // //const textnode = document.createTextNode("player : " +joinableGames[i]);
-        // const butt = document.createElement("button");
-        // butt.textContent = "JOIN";
-        // butt.dataset.index = i; 
-        // //const textnbutt = document.createTextNode("Join");
-        // //butt.appendChild(textnbutt);
-        // butt.setAttribute("class", "popUpity");
-        // butt.addEventListener('click', function () 
-        // { 
-        //   console.log(butt.dataset.index);
-        //   console.log(joinableGames[i]);
-        //   window.location.href = '../back/checkUser.php?id='+joinableGames[i][0];
-        // });
-        // //butt.setAttribute("id", joinableGames[i]);
-        // //butt.addEventListener("onclick")
-        // //node.appendChild(textnode);
-        // node.appendChild(butt);
+        node.textContent = d+ ".Player : " +leaderboard[i][0]  + "  - Wins : "+leaderboard[i][1] + "  - score : "+leaderboard[i][2];
         node.setAttribute("id", "popUpText");
         document.getElementById("leaderboard").appendChild(node);
       }

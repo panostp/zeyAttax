@@ -65,6 +65,8 @@ if (isset($_GET['user'])) {
             </div>
     <div id ="container">
         <canvas id="drawing-board"  width="600" height="600"></canvas>
+        <canvas id="animation"  width="600" height="600"></canvas>
+
     </div>
     <script>
         let start=false;
