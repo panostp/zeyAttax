@@ -5,6 +5,7 @@
 
 function checkAdjacent($from, $to, &$boardInfo , $conn, $tableName){
     $index = $to-11;
+    $bool = false;
     for($j=0;$j<3;$j++)
     {
         $tens = intdiv($index+1, 10);
@@ -19,6 +20,7 @@ function checkAdjacent($from, $to, &$boardInfo , $conn, $tableName){
                     $stmt = $conn->prepare("UPDATE $tableName SET byWho = ? WHERE id = ? ");
                     $stmt->bind_param("si", $boardInfo[$index]['byWho'], $boardInfo[$index]['id']);
                     $stmt->execute();
+                    $bool =true;
                 }
                 
             }
@@ -27,7 +29,7 @@ function checkAdjacent($from, $to, &$boardInfo , $conn, $tableName){
         }
         $index+=7;
     }
-    //return false;
+    return $bool;
     
 }
 function validMove($to, $from)
@@ -68,6 +70,43 @@ if(mysqli_num_rows($result) <1)//first player goes when turn =0
 {
     $turn =1;
 }
+//===================================================================
+/*$sql = "SELECT COUNT(*) 
+        FROM INFORMATION_SCHEMA.TABLES 
+        WHERE TABLE_SCHEMA = ? AND TABLE_NAME = ?";
+
+$stmt = $conn->prepare($sql);
+if ($stmt) 
+{
+    $databaseName = $conn->query("SELECT DATABASE()")->fetch_row()[0];
+    $stmt->bind_param("ss", $dbname, $tableName);
+    if ($stmt->execute()) 
+    {
+        $stmt->bind_result($count);
+        $stmt->fetch();
+        if ($count < 1) 
+        {
+            echo json_encode([
+                'type' => "opa",
+                'data' => NULL
+            ]);
+            exit();
+        }
+    }
+}*/
+$stmt  = $conn->prepare("SHOW TABLES LIKE '$tableName'");
+$stmt->execute(); 
+$result = $stmt->get_result();
+if (mysqli_num_rows($result) <1) 
+{
+    echo json_encode([
+        'type' => "opa",
+        'data' => NULL
+    ]);
+    exit();   
+} 
+
+//====================================================================
 $stmt = $conn->prepare("SELECT * FROM $tableName");
 $stmt->execute(); 
 $result = $stmt->get_result();
@@ -83,16 +122,10 @@ $result = $stmt->get_result();
 $row = mysqli_fetch_assoc($result);
 if($row['turn']==$turn)//paikse
 {
-    // echo json_encode([
-    //     'type' => "lligal",
-    //     'data' => $boardInfo[$from]
-    // ]);
-    // exit();
-    //returnBoard($conn, $tableName);
+
     if($boardInfo[$from]['byWho']==$playerName && $boardInfo[$to]['byWho'] == "NONE"  && validMove($to, $from))
     {
         checkAdjacent($from, $to, $boardInfo ,$conn, $tableName);
-        $type="";
         if(abs($from-$to)<2 || abs($from-$to)==10 ||  abs($from-$to +10)<2 ||   abs($from-$to -10)<2)
         {
             $stmt = $conn->prepare("UPDATE $tableName SET unit = ?, byWho = ? WHERE id = ? ");
@@ -119,8 +152,10 @@ if($row['turn']==$turn)//paikse
     
             $boardInfo[$to]['unit'] = $tempUnit;
             $boardInfo[$to]['byWho'] = $tempWho;
-            $type = "lligal";
+            $type = "legal";
         }
+        // if(checkAdjacent($from, $to, $boardInfo ,$conn, $tableName))
+        //     $type="spawn";
         if($turn==1)
             $turn=0;
         else
@@ -140,7 +175,7 @@ if($row['turn']==$turn)//paikse
     else //Not valid move
     {
         echo json_encode([
-            'type' => "illigal",
+            'type' => "illegal",
             'data' => $boardInfo
         ]);
         exit();
@@ -154,7 +189,7 @@ if($row['turn']==$turn)//paikse
 else
 {
     echo json_encode([
-        'type' => "illigal",
+        'type' => "illegal",
         'data' => $boardInfo
     ]);
     exit();

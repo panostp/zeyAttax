@@ -1,5 +1,5 @@
 function animateIntro(){
-    let duration = 2000; 
+    let duration = 1500; 
     let startTime;
     let size =10;
     let text = document.getElementById("intro");

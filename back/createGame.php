@@ -35,7 +35,6 @@
             )");
             if ($conn->query($sql) === TRUE) 
             {
-                //echo "Table 'Employees' created successfully.";
                 $public = $_POST['public'];
                 $red = "NONE";
                 if($_POST['color'] == 1)

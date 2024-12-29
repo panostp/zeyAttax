@@ -1,12 +1,12 @@
 <?php 
-
+include_once "../back/validateLogin.php";
+include_once '../back/inactive.php';
 if (!isset($_GET['id'])) {
     header("Location: ../front/lobby.php?error=".urlencode("something unexpected happend"));
     exit();
     
 }
-include_once "../back/validateLogin.php";
-include_once '../back/inactive.php';
+
 $dbname = "ataxx";
 include "../back/connect.php";
 $stmt = $conn->prepare("SELECT player0, player1  FROM lobby WHERE  id = ? ");
@@ -56,7 +56,10 @@ if (isset($_GET['user'])) {
     </div>
     <div id="side">
         <div id="d12">
-        <h1 id="turn">prep phase</h1>
+            <a id="turn">prep phase</a>
+            <div id="timerMe"></div>
+        </div>
+        
         </div>
     </div>
     
@@ -67,6 +70,12 @@ if (isset($_GET['user'])) {
         <canvas id="drawing-board"  width="600" height="600"></canvas>
         <canvas id="animation"  width="600" height="600"></canvas>
 
+    </div>
+    <div id="sideRight">
+        <div id="d12">
+            <a id="turn">prep phase</a>
+            <div id="timerYou" style></div>
+        </div>
     </div>
     <script>
         let start=false;

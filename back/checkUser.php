@@ -1,8 +1,9 @@
 <?php
     session_start();
+    include_once "../back/validateLogin.php";
+    include_once '../back/inactive.php';
     $dbname = "ataxx";
     include "connect.php";
-
     if (isset($_GET['id']) /*&& isset($_GET['user'])*/)  
     {
         $id = $_GET['id'];

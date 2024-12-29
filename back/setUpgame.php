@@ -94,7 +94,7 @@
                }
                else
                {
-                  if(($i==0 && $j==0 ) ||  ($i==9 && $j==9))//blue
+                  if(($i==0 && $j==0 ) ||  ($i==9 && $j==9))//blue   
                   {
                      $temp[$i][$j]->setUnit("pawn", "blue");
                   }

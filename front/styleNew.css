@@ -330,19 +330,34 @@ h2 {
 
   #side{
     z-index: 0;
-    background-color: #142c1a;
+    background-color: #c32d2d;
     position: absolute;
     left: 0;
     width: 20%;
     height: 100%;
-    vertical-align: middle; 
-    text-align: center;
+    align-items: center;
+    justify-content: center;
 }
 #d12{
-    padding: 20px;
-    background-color: #2e473f;
+    padding: 40px;
+    background-color: #000000;
+    top: 20%;
+    position: relative;
+    color: white;
 }
-
+#timer{
+  color: white;
+}
+#sideRight{
+  z-index: 0;
+  background-color: #c32d2d;
+  position: absolute;
+  left:80% ;
+  width: 20%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
 #drawing-board{
   height: 600px;
   width: 600px;
