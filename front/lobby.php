@@ -23,7 +23,7 @@
             <div id="cont">
                 <div id="joinEvolution"></div>
                 <form id="createDiv" action="../back/createGame.php" method="post">
-                    <label class="labels">Server name</label>
+                    <label class="labels">Game name</label>
                     <input type="text" name="servname" placeholder="Name"  value="test">
                     <br>
                     <br>
@@ -43,6 +43,27 @@
                 </form>
 
             <div id="leaderboard"></div>
+            <div id="single">
+            <form id="singleGame" action="../back/createGame.php" method="post">
+                    <label class="labels">Game name</label>
+                    <input type="text" name="servname" placeholder="Name"  value="test">
+                    <br>
+                    <br>
+                    <label class="labels">Pick color:</label>
+                    <button id="redButtSingle" type="button">RED</button>
+                    <button id="blueButtSingle" type="button">BLUE</button>
+                    <br>
+                    <br>
+                    <label class="labels">Select difficulty :</label>
+                    
+                    <button class="singleButt" type="button">easy</button>
+                    <button class="singleButt" type="button">medium</button>
+                    <input type="hidden" name="username" value= "<?php echo htmlspecialchars($_SESSION['username']); ?>">
+                    <input type="hidden" id="pub" name="public" value= "2">
+                    <input type="hidden" id="color" name="color" value= "1">
+                    <button id="subButton" type="submit">Create</button>
+                </form>
+            </div>
             </div>
     </div>
     <form id="lob" action="game.php" method="post">
@@ -50,7 +71,7 @@
 				<p class="error"><?php echo $_GET['error']; ?></p>
 			<?php } ?>
         <br>
-        <button class="room" type="submit" name="single"> Singleplayer </button><br>
+        <button class="room" type="button" name="single" onclick="openSingle()"> Singleplayer </button><br>
         <br>
         <button class="room" type="button" name="multiplayer" onclick="openMulti()"> multiplayer </button><br>
         <br>

@@ -8,12 +8,26 @@ let leaderboard=[];
 
 
 publicButt=document.getElementsByClassName("popUpbutton");
+singleButt=document.getElementsByClassName("singleButt");
+
 document.getElementById("redButt").onclick = function(){document.getElementById("color").value = "1";document.getElementById("redButt").style.color="white";document.getElementById("blueButt").style.color="blue";}
 document.getElementById("blueButt").onclick = function(){document.getElementById("color").value = "0";document.getElementById("blueButt").style.color="white";document.getElementById("redButt").style.color="red";}
+
+document.getElementById("redButtSingle").onclick = function(){document.getElementById("color").value = "1";document.getElementById("redButtSingle").style.color="white";document.getElementById("blueButtSingle").style.color="blue";}
+document.getElementById("blueButtSingle").onclick = function(){document.getElementById("color").value = "0";document.getElementById("blueButtSingle").style.color="white";document.getElementById("redButtSingle").style.color="red";}
+
+
+
 
 publicButt[3].style.backgroundColor ="#433069";
 publicButt[2].onclick =function(){document.getElementById("hidden").value = "1";    publicButt[2].style.backgroundColor ="#433069"; publicButt[3].style.backgroundColor = "transparent"; } 
 publicButt[3].onclick =function(){document.getElementById("hidden").value = "0";    publicButt[3].style.backgroundColor ="#433069"; publicButt[2].style.backgroundColor = "transparent"; } 
+
+
+
+singleButt[0].style.backgroundColor ="#433069";
+singleButt[0].onclick =function(){document.getElementById("pub").value = "2";    singleButt[0].style.backgroundColor ="#433069"; singleButt[1].style.backgroundColor = "transparent"; } 
+singleButt[1].onclick =function(){document.getElementById("pub").value = "3";    singleButt[1].style.backgroundColor ="#433069"; singleButt[0].style.backgroundColor = "transparent"; } 
 function createGame(){
   document.getElementById("join").style.backgroundColor="transparent";
   document.getElementById("createGame").style.backgroundColor = "#370617";
@@ -26,6 +40,7 @@ function joinGame(){
   document.getElementById("createGame").style.backgroundColor = "transparent";
   document.getElementById("createDiv").style.display = "none";
   document.getElementById("joinEvolution").style.display = "block";
+  
   getJoinableGames();
 }
 function openMulti(){
@@ -33,6 +48,15 @@ function openMulti(){
     document.getElementById("topButtons").style.visibility="visible";
     document.getElementById("popUpTitle").textContent = "Multiplayer";
     document.getElementById("leaderboard").style.display = "none";
+    document.getElementById("single").style.display = "none";
+}
+function openSingle(){
+  document.getElementById("popUpMulti").style.visibility="visible";
+  document.getElementById("topButtons").style.visibility="hidden";
+  document.getElementById("popUpTitle").textContent = "Single Player";
+  document.getElementById("leaderboard").style.display = "none";
+  document.getElementById("single").style.display = "block";
+  document.getElementById("hidden").value = "2";
 }
 function hideMulti(){
     document.getElementById("popUpMulti").style.visibility="hidden";
@@ -45,6 +69,7 @@ function openLeader(){
   document.getElementById("leaderboard").style.display = "block";
   document.getElementById("createDiv").style.display = "none";
   document.getElementById("joinEvolution").style.display = "none";
+  document.getElementById("single").style.display = "none";
   getLeaderBoard("wins");
 }
 dragElement(document.getElementById("popUpMulti"));
@@ -57,7 +82,6 @@ function dragElement(pop) {
   //else 
     //pop.onmousedown = dragMouseDown;
   function dragMouseDown(e) {
-    //e = e || window.event;
     e.preventDefault();
     pos3 = e.clientX;
     pos4 = e.clientY;
@@ -66,7 +90,6 @@ function dragElement(pop) {
   }
   
     function elementDrag(e) {
-      //e = e || window.event;
       e.preventDefault();
       pos1 = pos3 - e.clientX;
       pos2 = pos4 - e.clientY;

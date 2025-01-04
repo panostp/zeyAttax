@@ -56,7 +56,7 @@ if (isset($_GET['user'])) {
     </div>
     <div id="side">
         <div id="d12">
-            <a id="turn">prep phase</a>
+            <a id="turn">Waiting for enemy</a>
             <div id="timerMe"></div>
         </div>
         
@@ -73,7 +73,7 @@ if (isset($_GET['user'])) {
     </div>
     <div id="sideRight">
         <div id="d12">
-            <a id="turn">prep phase</a>
+            <a id="turnYou">. . .</a>
             <div id="timerYou" style></div>
         </div>
     </div>

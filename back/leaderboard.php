@@ -11,7 +11,6 @@ if($decodedData['type']=="score")
     $order="score";  
 
 $stmt = $conn->prepare("SELECT * FROM leaderboard ORDER BY $order DESC");
-//$stmt->bind_param("i", $public);
 $stmt->execute(); 
 $result = $stmt->get_result();
 if(mysqli_num_rows($result)<1)

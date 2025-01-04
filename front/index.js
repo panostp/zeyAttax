@@ -1,8 +1,10 @@
-function animateIntro(){
-    let duration = 1500; 
+async function animateIntro(){
+    await sleep();
+    let duration = 1000; 
     let startTime;
     let size =10;
     let text = document.getElementById("intro");
+    text.style.visibility = "visible";
     function animate(timestamp) {
         if (!startTime) 
             startTime = timestamp;
@@ -25,4 +27,10 @@ function animateIntro(){
 
     requestAnimationFrame(animate);
 }
+
+
+function sleep() {
+    return new Promise(resolve => setTimeout(resolve, 500));
+}
+
 animateIntro();

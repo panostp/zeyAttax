@@ -1,5 +1,5 @@
 <?php
-set_time_limit(30);
+//set_time_limit(30);
 header('Content-Type: application/json');
 
 
@@ -63,6 +63,16 @@ function returnBoard($conn, $tableName, $type){
         
         echo json_encode([
             'type' => "lost",
+            'data' => NULL
+        ]);
+        include_once "./updateLeaderboard.php";
+        exit();
+    }
+    if($enemy==0) //won
+    {
+        $playerName = $enemyName; 
+        echo json_encode([
+            'type' => "gameOver",
             'data' => NULL
         ]);
         include_once "./updateLeaderboard.php";
@@ -137,7 +147,14 @@ while (true)
 
     }
     usleep(500000); 
-
+    /*if ((time() - $_SERVER['REQUEST_TIME']) >= 30 && $row['prepPhase']==0) 
+    {
+        echo json_encode([
+            'type' => "gameOver",
+            'data' => NULL
+        ]);
+        exit();
+    }*/
     if ((time() - $_SERVER['REQUEST_TIME']) >= 30) 
     {
         echo json_encode([
