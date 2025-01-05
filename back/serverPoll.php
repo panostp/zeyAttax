@@ -1,5 +1,5 @@
 <?php
-set_time_limit(30);
+//set_time_limit(30);
 header('Content-Type: application/json');
 
 
@@ -7,13 +7,76 @@ header('Content-Type: application/json');
 
 
 function returnBoard($conn, $tableName, $type){
-    $stmt = $conn->prepare("SELECT * FROM $tableName");
-    $stmt->execute(); 
-    $result = $stmt->get_result();
+    global $playerName;
+    global $tableName;
     $boardInfo = array();
-    while($row = mysqli_fetch_array($result, MYSQLI_ASSOC))
+    $emptySquares = 0; //change
+    $controlled = 0;
+    $enemy = 0;
+    $enemyName="";
+    $stmt = $conn->prepare("SELECT * FROM $tableName");
+    if($stmt->execute())
     {
-        $boardInfo[]= $row;
+        $result = $stmt->get_result();
+        while($row = mysqli_fetch_array($result, MYSQLI_ASSOC))
+        {
+            $boardInfo[]= $row;
+            if($row['byWho']=="NONE")
+                $emptySquares++;
+            else if($row['byWho']==$playerName)
+                $controlled++;
+            else if($row['byWho']!="BLOCKED")
+            {
+                $enemy++;
+                $enemyName = $row['byWho'];
+            }
+                
+        }
+    }
+    
+    if($emptySquares==0)
+    {
+        if($controlled>$enemy)//i won 
+        {
+            $playerName = $enemyName; //change the $type in updateLeaderboard
+           
+            echo json_encode([
+                'type' => "gameOver",
+                'data' => $controlled
+            ]);
+            include_once "./updateLeaderboard.php";
+            exit();
+        }
+        else
+        {
+            
+            echo json_encode([
+                'type' => "lost",
+                'data' => NULL
+            ]);
+            include_once "./updateLeaderboard.php";
+            exit();
+        }
+    }
+    if(($controlled==0) && $type!="boardState") //check for most squares
+    {
+        
+        echo json_encode([
+            'type' => "lost",
+            'data' => NULL
+        ]);
+        include_once "./updateLeaderboard.php";
+        exit();
+    }
+    if($enemy==0) //won
+    {
+        $playerName = $enemyName; 
+        echo json_encode([
+            'type' => "gameOver",
+            'data' => NULL
+        ]);
+        include_once "./updateLeaderboard.php";
+        exit();
     }
     echo json_encode([
         'type' => $type,
@@ -58,14 +121,40 @@ while (true)
     $stmt->bind_param("s",$tableName);
     $stmt->execute(); 
     $result = $stmt->get_result();
+
+
+
+
+
+    /*
+    if(mysqli_num_rows($result) <1) /// edooooooooooo
+    {
+        echo json_encode([
+            'type' => "gameOver",
+            'data' => NULL
+        ]);
+        exit();
+    }*/
     $row = mysqli_fetch_assoc($result);
+    if($row['prepPhase']==2)
+    {
+        returnBoard($conn, $tableName, "play");
+
+    }
     if($row['turn']==$turn && $row['prepPhase']==0)//paikse
     {
         returnBoard($conn, $tableName, "play");
 
     }
     usleep(500000); 
-
+    /*if ((time() - $_SERVER['REQUEST_TIME']) >= 30 && $row['prepPhase']==0) 
+    {
+        echo json_encode([
+            'type' => "gameOver",
+            'data' => NULL
+        ]);
+        exit();
+    }*/
     if ((time() - $_SERVER['REQUEST_TIME']) >= 30) 
     {
         echo json_encode([

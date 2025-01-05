@@ -1,5 +1,11 @@
 const canvas = document.getElementById('drawing-board');
+const canvasAnimation = document.getElementById('animation');
+
+
 const ctx = canvas.getContext('2d');
+
+const ctb = canvasAnimation.getContext('2d');
+
 let squareArray=[];
 let board=[];
 let piecesArray=[]; //id, owner, unit
@@ -9,34 +15,13 @@ let from, to, move=false;
 let doAgain = true;
 let getNameOnce = true;
 let enemyName;
-
-// let turn=true;
-// let color, enemyColor;
-// let ours=document.getElementById("uName");
-// var img = new Image();
-// img.src = "gfx/board.png";
 setCanvasSize(600,600); //in case you need to change it
-// window.addEventListener('beforeunload', (event) => {
-//     event.preventDefault();
-//     event.returnValue = '';
-//     try 
-//         {
-//             const response = fetch('../back/clean.php');
-//             if (!response.ok) 
-//             {
-//                 throw new Error(`HTTP error! Status: ${response.status}`);
-//             }
-//             let data = response.json();
-//            // console.log(data);
-//           //setPiece(receivedArray);
-//         } 
-//         catch (error) 
-//         {
-//             console.error('Error fetching data:', error);
-//         }
-//   });
+
 document.getElementById("uName").style.color = colorMe;
+document.getElementById("side").style.background = colorMe;
 document.getElementById("other").style.color = colorYou;
+document.getElementById("sideRight").style.background = colorYou;
+
 document.getElementById("turn").style.color = "red";
 canvas.addEventListener('click', function(event){
     
@@ -46,14 +31,6 @@ canvas.addEventListener('click', function(event){
     {
         if (mouseX >= board[i].x && mouseX <= board[i].x + 60 && mouseY>= board[i].y  &&mouseY <= squareArray[i].y + 30)
         {
-            // ctx.beginPath();
-            // ctx.fillStyle='red';
-            // ctx.fillRect(board[i].x, board[i].y , 60, 60);
-            // ctx.stroke();
-            //clearPieceBoard(i);
-            //////////////////////////setPiece(i);
-            //placePieces(i, "red");
-
             colorGrid(i);
             doAgain = true;
             animatePieceIdle(i, doAgain);
@@ -62,31 +39,14 @@ canvas.addEventListener('click', function(event){
                 move =false;
                 to=i;
                 doAgain = false;
-                
-               // movePiecePlacementRound(from, to, true);
-                ////////////////////
-                //giveBoardState(piecesArray[from].id, piecesArray[to].id);
-
-
-
-                //pollServer();
                 makeMove(from,to);
-
-
-
-                //movePiece(from, to, true); 
-
-
-
-                ///////////////////
-                //movePiecePlacementRound(from, to);
             }
             else
             {
                 move =true;
                 //from={position:{x:squareArray[i].x, y:squareArray[i].y}, player:piecesArray.player[i]};
                 //if(start)
-                    //showLegalMoves(i);
+                showLegalMoves(i);
                 from=i;
             }
         }
@@ -121,29 +81,26 @@ function setCanvasSize(height, width){
 }
 function drawBoard(){
     ctx.lineWidth = 1;
-    ctx.strokeStyle = "black";
+    ctx.strokeStyle = "red";
     let canWidth = canvas.width;
     let canHeight = canvas.height;
     let rectHeight = canHeight/10;
     let rectWidth = canWidth/10;
     let count=0;
     ctx.beginPath();
-    if(true)
+    for(let i=0; i<canHeight; i+=rectHeight)
     {
-        for(let i=0; i<canHeight; i+=rectHeight)
+        for(let j=0; j<canWidth; j+=rectWidth)
         {
-            for(let j=0; j<canWidth; j+=rectWidth)
-            {
-                ctx.rect(j, i, rectWidth, canWidth);
-                squareArray.push({x:(j+rectWidth/2) , y:(i+rectHeight/2)});
-                board.push({x:j, y:i});
-                ctx.stroke();
-                piecesArray.push({id:(count),owner:("NONE"),unit:("NONE")});//////
-                count++;
-            }
-        } 
-    }
-    else
+            ctx.rect(j, i, rectWidth, canWidth);
+            squareArray.push({x:(j+rectWidth/2) , y:(i+rectHeight/2)});
+            board.push({x:j, y:i});
+            ctx.stroke();
+            piecesArray.push({id:(count),owner:("NONE"),unit:("NONE")});//////
+            count++;
+        }
+    } 
+    /*else
     {
 
         for(let i=canHeight-60; i>-60; i-=rectHeight)
@@ -159,24 +116,11 @@ function drawBoard(){
                 count++;
             }
         } 
-    }
-    
-   
-    /*for(let i=0; i<count/2; i++)
-    {
-        placePieces(i, colorMe);
-        piecesArray[i].id = i;
-        piecesArray[i].owner = "player";
-        piecesArray[i].unit = "PAWN";
-        //console.log(piecesArray[i].owner)
-        //placePieceBoard("10", "red", i);
-        
     }*/
     pollServer("giveBoard");
     
 }
 async function makeMove(from, to) {
-    console.log("apo "+from+ " sto "+to);
     var dataSend = JSON.stringify({ tableID: tableID, playerName:playerName , from:from, to:to});
     const response= await fetch('../back/serverMove.php', 
     {
@@ -192,13 +136,23 @@ async function makeMove(from, to) {
         throw new Error(`HTTP error? OH NOOOO Status: ${response.status}`);
     }
     let dataRespond = await response.json();
-    if(dataRespond['type']=="lligal")
+    if(dataRespond['type']=="legal")
     {
         //console.log(dataRespond['type']);
-        document.getElementById("turn").style.color =colorYou;
-        document.getElementById("turn").textContent = "opponents turn"; 
-        //console.log(dataRespond['data']);
-        piecesArray = dataRespond['data'];
+        //document.getElementById("turn").style.color =colorYou;
+        document.getElementById("turn").textContent = "Wait";
+        let txt = enemyName +" is thinking";
+        document.getElementById("turnYou").textContent = enemyName +" is thinking"; 
+
+       // console.log(dataRespond['data']);
+        //piecesArray = dataRespond['data'];
+        let tempUni = piecesArray[from].unit;
+        let tempWho = piecesArray[from].byWho;
+        piecesArray[from].unit =piecesArray[to].unit;
+        piecesArray[from].byWho =piecesArray[to].byWho;
+        piecesArray[to].unit =tempUni;
+        piecesArray[to].byWho =tempWho;
+        await animateMove(from,to);
         movePiece(from, to, true); 
         
         for(let i=0;i<100;i++)
@@ -214,8 +168,8 @@ async function makeMove(from, to) {
         piecesArray = dataRespond['data'];
         //movePiece(from, to, true); 
         document.getElementById("turn").style.color =colorYou;
-        document.getElementById("turn").textContent = "opponents turn";
-        
+        document.getElementById("turn").textContent = "Wait";
+        await animateMove(from,to);
         for(let i=0;i<100;i++)
         {
             clearPieceBoard(i); 
@@ -224,9 +178,9 @@ async function makeMove(from, to) {
         
         pollServer();
     }
-    else if(dataRespond['type']=="illigal")
+    else if(dataRespond['type']=="illegal")
     {
-        piecesArray = dataRespond['data'];
+        //piecesArray = dataRespond['data'];
    
         for(let i=0;i<100;i++)
         {
@@ -242,19 +196,11 @@ async function makeMove(from, to) {
     }
     else if(dataRespond['type']=="opa")
     {
-        piecesArray = dataRespond['data'];
-        console.log("OPAAA");
-        for(let i=0;i<100;i++)
-        {
-            clearPieceBoard(i); 
-            setPiece(i);
-                // if(piecesArray[i].byWho!='NONE' && piecesArray[i].byWho!=ours.textContent)
-                // {
-                //     document.getElementById("other").textContent=piecesArray[i].byWho;
-                // }
-        }
-            //makeMove(from, to);
-            //return false;
+       
+        document.getElementById("gameOver").style.display='inline-flex';
+        document.getElementById("gameOver").style.zIndex = '102';
+        document.getElementById("gameOverText").textContent= "they left";
+        console.log(dataRespond['data']);
     }
     
 }
@@ -295,9 +241,10 @@ async function pollServer(type) {
     }
     else if(dataRespond['type']=="play")
     {
-        document.getElementById("turn").style.color = "red";
-        document.getElementById("turn").textContent = "your turn";
-       
+        timer();
+        document.getElementById("turn").style.color = colorMe;
+        document.getElementById("turn").textContent = "Your turn";
+        document.getElementById("turnYou").textContent = enemyName + " is resting";
         piecesArray = dataRespond['data'];
         if(getNameOnce)
             getName();
@@ -312,30 +259,26 @@ async function pollServer(type) {
         }
         //pollServer();
     }
-    /*else if(dataRespond['type']=="lligal")
+    else if(dataRespond['type']=="lost")
     {
-        console.log(dataRespond['type']);
-        //console.log(dataRespond['data']);
-        piecesArray = dataRespond['data'];
+        document.getElementById("gameOver").style.display='inline-flex';
+        document.getElementById("gameOver").style.zIndex = '102';
+
     }
-    else if(dataRespond['type']=="illigal")
+    else if(dataRespond['type']=="gameOver")
     {
-        piecesArray = dataRespond['data'];
-   
-        for(let i=0;i<100;i++)
-        {
-            clearPieceBoard(i); 
-            setPiece(i);
-            // if(piecesArray[i].byWho!='NONE' && piecesArray[i].byWho!=ours.textContent)
-            // {
-            //     document.getElementById("other").textContent=piecesArray[i].byWho;
-            // }
-        }
-        //return false;
-    }*/
+        document.getElementById("gameOver").style.display='inline-flex';
+        document.getElementById("gameOver").style.zIndex = '102';
+        document.getElementById("gameOverText").textContent= "YOU WON!";
+        console.log("game over");
+        //console.log(dataRespond['data']);
+    
+    }
     else if(dataRespond['type']=="timeout")
     {
+
         console.log("EXASE APO XRONO");
+        pollServer();
     }
     
 }
@@ -358,6 +301,7 @@ async function getName() {
     let dataRespond = await response.json();
     enemyName = dataRespond;
     document.getElementById("other").textContent = enemyName;
+    document.getElementById("turnYou").textContent = enemyName+" has joined";
     getNameOnce = false;
 }
 function placePieces(i, color){
@@ -369,23 +313,8 @@ function placePieces(i, color){
     ctx.lineWidth = 3;
     ctx.strokeStyle = color;
     ctx.stroke();
-
-
-
-    // ctx.font = "30px Open Sans";
-    // ctx.textBaseline ="middle";
-    // ctx.fillStyle = player1;
-    // ctx.beginPath();
-    // ctx.roundRect(board[i].x +10, board[i].y+10 , 40, 40, [10,10,0,0]);
-    // ctx.fill();
-    // ctx.stroke();
-    // ctx.fillStyle = "white";
-    // let offset=ctx.measureText(piece).width;
-    // ctx.fillText(piece, squareArray[i].x-offset/2, squareArray[i].y);
-    // ctx.globalCompositeOperation='source-over';
-    // ctx.stroke();
 }
-function placePieceBoard(piece ,player1, i){
+function placePieceBoard(piece ,player1, i){ //delete
     ctx.font = "30px Open Sans";
     ctx.textBaseline ="middle";
     ctx.fillStyle = player1;
@@ -411,7 +340,7 @@ function clearPieceBoard(i){
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.rect(board[i].x, board[i].y , 60, 60);
-        ctx.strokeStyle  = "black";
+        ctx.strokeStyle  = "red";
         ctx.stroke();
         // ctx.fillStyle="#7fd06f";
         // ctx.fillRect(board[i].x, board[i].y , 60, 60);
@@ -440,7 +369,7 @@ function animatePieceIdle(i){
         startColor = [0, 0, 255];
         endColor = [0, 0 ,100];
     }
-    let duration = 2000; 
+    let duration = 1000; 
     let startTime;
 
     function lerp(start, end, t) {
@@ -482,6 +411,54 @@ function animatePieceIdle(i){
     }
     requestAnimationFrame(animate);
 }
+function animateMove(from, to){
+    return new Promise((resolve) => {
+
+    let duration = 200; 
+    let startTime;
+    let pos0 = squareArray[from];
+    let pos1 = squareArray[to];
+    let currentX = pos0.x;
+    let currentY = pos0.y;
+    let size =10;
+    canvasAnimation.style.zIndex = "101";
+    canvasAnimation.style.display = "block";
+    function animate(timestamp) {
+        if (!startTime) 
+            startTime = timestamp;
+        const elapsed = timestamp - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        currentX = pos0.x + (pos1.x - pos0.x) * progress;
+        currentY = pos0.y + (pos1.y - pos0.y) * progress;
+        //size = size +(30-size)*progress;
+       // const color = interpolateColor(startColor, endColor, progress);
+        if(progress>0.9)
+            size = 25;
+       ctb.clearRect(0, 0, canvasAnimation.width, canvasAnimation.height);
+       ctb.beginPath();
+       ctb.arc(currentX, currentY, size, 0, 2 * Math.PI);
+       ctb.fillStyle = colorMe;
+       ctb.lineWidth = 3;
+       ctb.strokeStyle = colorMe;
+       ctb.fill();
+       ctb.stroke();
+        if (progress < 1) 
+        {
+            requestAnimationFrame(animate);
+            
+        }
+        else
+        {
+            canvasAnimation.style.zIndex = "-1";
+            canvasAnimation.style.display = "none";
+            resolve();
+            
+        }
+    }
+
+    requestAnimationFrame(animate);
+    });
+}
 function setPiece(i){
     //let units = piecesArray[i];
     //let controller = piecesArray.player;
@@ -493,9 +470,6 @@ function setPiece(i){
         tempColo=colorYou;
     switch(piece)
     {
-        case "mystery":
-            placePieceBoard("?" ,enemyColor, i);
-            break;
         case "BLOCK":
             blocked(i);
             break;
@@ -535,31 +509,93 @@ function movePiece(from, to, isLegal){
     }
 
 }
-function movePiecePlacementRound(from, to, bool){
-    //if(piecesArray[from].byWho==piecesArray[to].byWho)
-    // if((start &&  (piecesArray[to].byWho == piecesArray[from].byWho)))
-    // {
-    //     clearPieceBoard(to);
-    //     clearPieceBoard(from);
-    //     setPiece(to);
-    //     setPiece(from);
-    // }
-    if(bool)
+function placeLegal(i){
+    if(piecesArray[i].byWho!="NONE")
     {
-        clearPieceBoard(to);
-        clearPieceBoard(from);
-        //let temp=piecesArray[from].unit;
-        //piecesArray[from].unit = piecesArray[to].unit;
-        //piecesArray[to].unit = temp;
-        //setPiece(to);
-        setPiece(from);
-        placePieces(i, colorMe);
+        return;
     }
-    else
+    ctx.beginPath();
+    ctx.arc(squareArray[i].x, squareArray[i].y, 10, 0, 2 * Math.PI);
+    ctx.fillStyle = colorMe;
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = colorMe;
+    ctx.fill();
+    ctx.stroke();
+}
+
+function showLegalMoves(i){
+    if(piecesArray[i].byWho!=playerName)
+        return;
+    let index =i-2;
+    let tens = Math.floor(i/10);
+   // console.log("tens 1 = "+ tens)
+    for(let x=0;x<5;x++)
     {
-        clearPieceBoard(to);
-        clearPieceBoard(from);
-        setPiece(to);
-        setPiece(from);
+        if(Math.floor(index/10)== tens && index>=0 && index<100)
+        {
+            //console.log("tens 2 = "+ Math.floor(index/10));
+            placeLegal(index);
+        }
+        index++;
+        
     }
+    index = i-11;
+    let temp = i-10;
+    for(let j=0;j<2;j++)
+    {
+        tens = Math.floor(temp/10);
+        for(let x=0;x<3;x++)
+        {
+                
+            if(Math.floor(index/10)== tens && index>=0 && index<100)
+            {
+                placeLegal(index);
+            }
+            index++;
+                    
+        }
+        index = i+9;
+        temp = i+10;
+    }
+    index = i-22;
+    temp = i-20;
+    for(let j=0;j<2;j++)
+    {
+        tens = Math.floor(temp/10);
+        for(let x=0;x<3;x++)
+        {
+                    
+            if(Math.floor(index/10)== tens && index>=0 && index<100 )
+            {
+                placeLegal(index);
+            }
+            index+=2;
+                        
+        }
+        index = i+18;
+        temp = i+20;
+    }
+}
+function timer(){
+    let time =30;
+
+    const countdown = setInterval(() => {
+        //clearInterval(countdown);
+        if (time <= 0) 
+        {
+            clearInterval(countdown); 
+            console.log("times up");
+            document.getElementById("timerYou").textContent = time;
+        } 
+        else 
+        {
+            document.getElementById("timerYou").textContent = time; 
+            time--; 
+        }
+    }, 1000);
+}
+
+
+function boardBackground(){
+
 }

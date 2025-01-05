@@ -1,20 +1,4 @@
 <?php
-enum Piece : int
-{
-    case flag = 0;
-    case spy =1;
-    case scout=2;
-    case miner = 3;
-    case sergeant = 4;
-    case lieutenant=5;
-    case captain=6;
-    case major = 7;
-    case colonel =8;
-    case general = 9;
-    case marshal = 10;
-    case bomb =11;
-
-}
 class player{
     private string $id;
     private array $allUnits;

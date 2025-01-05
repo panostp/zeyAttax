@@ -25,7 +25,7 @@
         if(isset($_POST['servname']) && strlen($_POST['servname'])<10 && strlen($_POST['servname'])>2 && preg_match('/^[a-zA-Z]+$/', $_POST['servname']))
         {
             $tablename=check($_POST['servname']);
-            $randomNumber = strval(rand(1000, 9999));;
+            $randomNumber = strval(rand(1000, 9999));
             $tablename = $tablename.$randomNumber;
             $sql = ("CREATE TABLE `".$tablename."` (
                 id INT PRIMARY KEY,
@@ -35,7 +35,6 @@
             )");
             if ($conn->query($sql) === TRUE) 
             {
-                //echo "Table 'Employees' created successfully.";
                 $public = $_POST['public'];
                 $red = "NONE";
                 if($_POST['color'] == 1)
@@ -56,7 +55,12 @@
                 if (!$result) 
                 {
                     $playerName = $_POST['username'];
-                    include_once "../back/setUpGame.php";
+                    include_once "./setUpGame.php";
+                    //exec("php clearInactiveGame.php $playerName > /dev/null 2>&1 &"); //careful
+                    if($public >1)
+                    {
+                        include_once "../back/setSinglePlayer.php";
+                    }
                     header("Location: ../front/game.php?id=".urlencode($tablename));
                     exit();
                 }
@@ -64,7 +68,7 @@
             }
             else 
             {
-                header("Location: ../front/lobby.php?error=error creating game");
+                header("Location: ../front/lobby.php?error=".urlencode("error creating game"));
                 exit();
             }
             //$conn->close();
@@ -74,15 +78,6 @@
             header("Location: ../front/lobby.php?error=".urlencode("game name should have between 3 to 10 alphabetic charachters"));
             exit();
         }
-        
-        
-
-
     }
-    
-
-
-
-
 
 ?>

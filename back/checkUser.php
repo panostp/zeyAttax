@@ -1,8 +1,9 @@
 <?php
-    session_start();
+    //session_start();
+    include_once "../back/validateLogin.php";
+    include_once '../back/inactive.php';
     $dbname = "ataxx";
     include "connect.php";
-
     if (isset($_GET['id']) /*&& isset($_GET['user'])*/)  
     {
         $id = $_GET['id'];
@@ -16,7 +17,7 @@
         $player1=$_SESSION['username'];
         $temp0 = 0;
 
-        $stmt = $conn->prepare("SELECT * FROM lobby WHERE player0 = ? OR player1  = ? ");
+        $stmt = $conn->prepare("SELECT * FROM lobby WHERE player0 = ? OR player1  = ?");
         $stmt->bind_param("ss",$player1, $player1);
         $stmt->execute(); 
         $result = $stmt->get_result();
@@ -75,7 +76,7 @@
 
         }
 
-        header("Location: ../front/game.php?id=".urlencode($id)."&user=".urlencode($player1));
+        header("Location: ../front/game.php?id=".urlencode($id)."&user=");
         exit();
         //echo htmlspecialchars($user);
     }

@@ -15,15 +15,16 @@
     <a id="logoutBut" href="../back/logout.php">Logout</a>
     <h1 id="welcome">Welcome, <?php echo $_SESSION['username']; ?></h1>
     <div id="popUpMulti">
-            <div id="popUpdrag">Multiplayer<button id="closeleader" onclick="hideMulti();">X</button></div>
-            <button id="join" class="popUpbutton" onclick="joinGame();">Join a game</button>
-            <button id="createGame" class="popUpbutton" onclick="createGame();">Create a game</button>
-           
+            <div id="popUpdrag"><a id="popUpTitle">Multiplayer</a> <button id="closeleader" onclick="hideMulti();">X</button></div>
+            <div id="topButtons">
+                <button id="join" class="popUpbutton" onclick="joinGame();">Join a game</button>
+                <button id="createGame" class="popUpbutton" onclick="createGame();">Create a game</button>
+            </div>
             <div id="cont">
                 <div id="joinEvolution"></div>
                 <form id="createDiv" action="../back/createGame.php" method="post">
-                    <label class="labels">Server name</label>
-                    <input type="text" name="servname" placeholder="Name">
+                    <label class="labels">Game name</label>
+                    <input type="text" name="servname" placeholder="Name"  value="test">
                     <br>
                     <br>
                     <label class="labels">Pick color:</label>
@@ -41,7 +42,28 @@
                     <button id="subButton" type="submit">Create</button>
                 </form>
 
-
+            <div id="leaderboard"></div>
+            <div id="single">
+            <form id="singleGame" action="../back/createGame.php" method="post">
+                    <label class="labels">Game name</label>
+                    <input type="text" name="servname" placeholder="Name"  value="test">
+                    <br>
+                    <br>
+                    <label class="labels">Pick color:</label>
+                    <button id="redButtSingle" type="button">RED</button>
+                    <button id="blueButtSingle" type="button">BLUE</button>
+                    <br>
+                    <br>
+                    <label class="labels">Select difficulty :</label>
+                    
+                    <button class="singleButt" type="button">easy</button>
+                    <button class="singleButt" type="button">medium</button>
+                    <input type="hidden" name="username" value= "<?php echo htmlspecialchars($_SESSION['username']); ?>">
+                    <input type="hidden" id="pub" name="public" value= "2">
+                    <input type="hidden" id="color" name="color" value= "1">
+                    <button id="subButton" type="submit">Create</button>
+                </form>
+            </div>
             </div>
     </div>
     <form id="lob" action="game.php" method="post">
@@ -49,17 +71,12 @@
 				<p class="error"><?php echo $_GET['error']; ?></p>
 			<?php } ?>
         <br>
-        <button class="room" type="submit" name="single"> Singleplayer </button><br>
+        <button class="room" type="button" name="single" onclick="openSingle()"> Singleplayer </button><br>
         <br>
         <button class="room" type="button" name="multiplayer" onclick="openMulti()"> multiplayer </button><br>
         <br>
-        <button class="room" type="button" name="rankings" onclick="test()"> rankings </button><br>
+        <button class="room" type="button" name="rankings" onclick="openLeader()"> rankings </button><br>
     </form>
-    <script>
-        function test(){
-            console.log("lesgo");
-        }
-    </script>
     <script src="./lobby.js"></script> 
 </body>
 </html>
