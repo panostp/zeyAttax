@@ -1,4 +1,4 @@
-<?php include "../back/validateLogin.php"; include "../back/inactive.php";?>
+i<?php session_start();  include (__DIR__ . '/../back/validatelogin.php'); include (__DIR__ . '/../back/inactive.php');?>
 <!DOCTYPE html>
 <html lang="en">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +22,7 @@
             </div>
             <div id="cont">
                 <div id="joinEvolution"></div>
-                <form id="createDiv" action="../back/createGame.php" method="post">
+                <form id="createDiv" action="https://users.iee.ihu.gr/~iee2019088/ADISE24_zeyAtaxx/back/createGame.php" method="post">
                     <label class="labels">Game name</label>
                     <input type="text" name="servname" placeholder="Name"  value="test">
                     <br>
@@ -44,7 +44,7 @@
 
             <div id="leaderboard"></div>
             <div id="single">
-            <form id="singleGame" action="../back/createGame.php" method="post">
+            <form id="singleGame" action="https://users.iee.ihu.gr/~iee2019088/ADISE24_zeyAtaxx/back/createGame.php" method="post">
                     <label class="labels">Game name</label>
                     <input type="text" name="servname" placeholder="Name"  value="test">
                     <br>

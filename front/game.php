@@ -1,6 +1,6 @@
-<?php 
-include_once "../back/validateLogin.php";
-include_once '../back/inactive.php';
+<?php
+session_start();
+include (__DIR__ . '/../back/validatelogin.php'); include (__DIR__ . '/../back/inactive.php');
 if (!isset($_GET['id'])) {
     header("Location: ../front/lobby.php?error=".urlencode("something unexpected happend"));
     exit();
@@ -100,9 +100,9 @@ if (isset($_GET['user'])) {
 
     <script>
 
-        const colorMe = "<?php
+        let colorMe = `<?php
         $dbname = "ataxx";
-        include "../back/connect.php";  
+        include (__DIR__ . "/../back/connect.php");  
         $stmt = $conn->prepare("SELECT red  FROM lobby WHERE  id = ? ");
         $stmt->bind_param("s",  $_GET['id']);
         $stmt->execute(); 
@@ -112,20 +112,28 @@ if (isset($_GET['user'])) {
         {
             $row = mysqli_fetch_assoc($result);
             if($row['red']==  $_SESSION['username'])
-            {
-                echo 'red';
+	    {
+		$temp = "red";    
+                echo $temp;
             }
             else
-            {
-                echo 'blue';
+	    {
+		$temp = "blue";
+                echo $temp;
             }
         }
-        ?>" ;
+        ?>`;
         let colorYou;
-        if(colorMe=="red")
-            colorYou="blue";
-        else
-            colorYou="red";
+	if(colorMe==" red")
+	{
+		colorMe="red";
+		colorYou="blue";
+	}
+	else
+	{
+	    colorMe = "blue";
+	    colorYou = "red";
+	}
         const tableID = "<?php echo $_GET['id']; ?>";
         const playerName =  "<?php echo $_SESSION['username']; ?>"
     </script>

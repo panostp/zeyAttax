@@ -16,7 +16,7 @@ let doAgain = true;
 let getNameOnce = true;
 let enemyName;
 setCanvasSize(600,600); //in case you need to change it
-
+//const colorMe = "red";
 document.getElementById("uName").style.color = colorMe;
 document.getElementById("side").style.background = colorMe;
 document.getElementById("other").style.color = colorYou;
@@ -122,7 +122,7 @@ function drawBoard(){
 }
 async function makeMove(from, to) {
     var dataSend = JSON.stringify({ tableID: tableID, playerName:playerName , from:from, to:to});
-    const response= await fetch('../back/serverMove.php', 
+    const response= await fetch('https://users.iee.ihu.gr/~iee2019088/ADISE24_zeyAtaxx/back/serverMove.php', 
     {
         method: 'POST',
         headers: 
@@ -207,7 +207,7 @@ async function makeMove(from, to) {
 async function pollServer(type) {
     type = type || "NULL";
     var dataSend = JSON.stringify({ tableID: tableID, playerName:playerName , type:type});
-    const response= await fetch('../back/serverPoll.php', 
+    const response= await fetch('https://users.iee.ihu.gr/~iee2019088/ADISE24_zeyAtaxx/back/serverPoll.php', 
     {
         method: 'POST',
         headers: 
@@ -285,7 +285,7 @@ async function pollServer(type) {
 //=============
 async function getName() {
     var dataSend = JSON.stringify({ tableID: tableID, playerName:playerName });
-    const response= await fetch('../back/getMeTheName.php', 
+    const response= await fetch('https://users.iee.ihu.gr/~iee2019088/ADISE24_zeyAtaxx/back/getMeTheName.php', 
     {
         method: 'POST',
         headers: 
