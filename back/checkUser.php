@@ -1,7 +1,7 @@
 <?php
-    //session_start();
-    include_once "validateLogin.php";
-    include_once 'inactive.php';
+    session_start();
+    include "validatelogin.php";
+    include "inactive.php";
     $dbname = "ataxx";
     include "connect.php";
     if (isset($_GET['id']) /*&& isset($_GET['user'])*/)  
@@ -34,6 +34,7 @@
         }
 
         $tempoura = 0;
+        $public = 0;
         $stmt = $conn->prepare("UPDATE  lobby SET player1 = ? , public = ?, prepPhase = ? WHERE id = ? ");
         $stmt->bind_param("siis",$player1, $public, $tempoura, $id);
         $stmt->execute(); 
