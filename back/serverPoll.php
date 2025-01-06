@@ -128,16 +128,17 @@ while (true)
         returnBoard($conn, $tableName, "play");
 
     }
+    if ((time() - $_SERVER['REQUEST_TIME']) >= 30 && $row['prepPhase']==0) 
+    {
+        returnBoard($conn, $tableName, "timeLost");
+    }
     if($row['turn']==$turn && $row['prepPhase']==0)//paikse
     {
         returnBoard($conn, $tableName, "play");
 
     }
     usleep(500000); 
-    if ((time() - $_SERVER['REQUEST_TIME']) >= 30 && $row['prepPhase']==0) 
-    {
-        returnBoard($conn, $tableName, "timeLost");
-    }
+    
     if ((time() - $_SERVER['REQUEST_TIME']) >= 30) 
     {
         echo json_encode([
