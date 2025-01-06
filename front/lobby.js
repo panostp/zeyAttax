@@ -113,7 +113,7 @@ async function getJoinableGames() {
   let receivedArray=[];
   try 
   {
-      const response = await fetch('../back/searchGames.php');
+      const response = await fetch('https://users.iee.ihu.gr/~iee2019088/ADISE24_zeyAtaxx/back/searchGames.php');
       if (!response.ok) 
       {
           throw new Error(`HTTP error! Status: ${response.status}`);
@@ -147,7 +147,7 @@ async function getJoinableGames() {
       { 
         console.log(butt.dataset.index);
         console.log(joinableGames[i]);
-        window.location.href = '../back/checkUser.php?id='+joinableGames[i][0];
+        window.location.href = 'https://users.iee.ihu.gr/~iee2019088/ADISE24_zeyAtaxx//back/checkUser.php?id='+joinableGames[i][0];
       });
       //butt.setAttribute("id", joinableGames[i]);
       //butt.addEventListener("onclick")
@@ -167,7 +167,7 @@ async function getLeaderBoard(types) {
   var dataSend = JSON.stringify({type:type});
   try 
   {
-      const response = await fetch('../back/leaderboard.php',
+      const response = await fetch('https://users.iee.ihu.gr/~iee2019088/ADISE24_zeyAtaxx/back/leaderboard.php',
       {
         method: 'POST',
         headers: 

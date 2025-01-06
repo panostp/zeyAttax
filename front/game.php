@@ -124,7 +124,7 @@ if (isset($_GET['user'])) {
         }
         ?>`;
         let colorYou;
-	if(colorMe==" red")
+	if(colorMe=="red")
 	{
 		colorMe="red";
 		colorYou="blue";
