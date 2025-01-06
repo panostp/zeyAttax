@@ -252,7 +252,7 @@ if($row['turn']==$turn)//paikse
     if($public==2)
         include "singlePlayer.php";
 
-    $stmt = $conn->prepare("UPDATE Lobby SET turn = ? WHERE id = ? ");
+    $stmt = $conn->prepare("UPDATE lobby SET turn = ? WHERE id = ? ");
     $stmt->bind_param("ss",$turn, $tableName);
     $stmt->execute();
     //$result = $stmt->get_result();

@@ -48,15 +48,9 @@ function checkForEnemies($myPawns, $boardInfo, &$points){
 }
 
 function playCPU($conn, $boardInfo, &$type, $diffi){
-   /* $dbname = "ataxx";
-    include "connect.php";
-    $stmt = $conn->prepare("SELECT * FROM $tableName"); //dont really need that
-    $stmt->execute(); 
-    $result = $stmt->get_result();*/
-   // $boardInfo = array();
     global $playerName;
     global $tableName;
-
+    global $public;
     $myPawns = [];
     foreach($boardInfo as $board)
     {
@@ -66,27 +60,13 @@ function playCPU($conn, $boardInfo, &$type, $diffi){
             $myPawns[] = $board['id'];
         }
     }
-    //spawn =2
-    //move =1
-    //each capture+1
-    //gia i = myPawn intdiv 10 -1 gia j = myPawn % 10 -1 
     $points = 0;
-    //check moves
     $maxId = null;
     $maxPoint = 0;    
-    ///tsekare apla kane loop kai kalese ta functions blaka mhn to ksana grafeis
     foreach($myPawns as $pawns)
-    //for($p=0;$p<sizeof($myPawns);$p++)
     {
-
-        //$tmp = sizeof($myPawns) -1;
         $from = $pawns-1;
         $to = $from - 22;
-        /*$r =  intdiv($myPawns[$p] , 10)-1;
-        $c = $myPawns[$p] &10 -1;
-        //$k = $myPawns[$p]-1;
-        $from = $boardInfo[$r][$c];
-        $to = $from - 22; */
         for($k=0;$k<25;$k++)
         {
             if($to>=0 && $to<100 && $boardInfo[$to]['byWho'] == "NONE"   && validMove($to, $from))
@@ -104,6 +84,11 @@ function playCPU($conn, $boardInfo, &$type, $diffi){
                 if($points>2)
                     $tempBool=true;
                 $randomNumber = strval(rand(0, 100));
+                if($public==3)
+                {
+                    $randomNumber= $randomNumber*2;
+                    checkForEnemies($pawns, $boardInfo,$points);
+                }
                 if(($points>$maxPoint && ($randomNumber>50  )) ||  $tempBool || $maxPoint==0)
                 {
                     $maxPoint = $points;

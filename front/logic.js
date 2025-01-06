@@ -15,6 +15,7 @@ let from, to, move=false;
 let doAgain = true;
 let getNameOnce = true;
 let enemyName;
+let countdown;
 setCanvasSize(600,600); //in case you need to change it
 //const colorMe = "red";
 document.getElementById("uName").style.color = colorMe;
@@ -53,22 +54,7 @@ canvas.addEventListener('click', function(event){
     }
     
 });
-//---------------------importand-------------------------------
-// backGround();
-// getColor();
 drawBoard();
-// getBoardState();
-//pollServer("kati", "allo");
-//--------------------importand--------------------------------
-// let intervalID;
-// if(!start)
-// {
-//     intervalID= setInterval(pollServer, 2000);
-// }
-// if(document.getElementById("turn")=="the other guy")
-// {
-//     intervalID = setInterval(pollServer, 2000);
-// }
 
 
 
@@ -100,23 +86,6 @@ function drawBoard(){
             count++;
         }
     } 
-    /*else
-    {
-
-        for(let i=canHeight-60; i>-60; i-=rectHeight)
-        {
-            for(let j=canWidth-60; j>-60; j-=rectWidth)
-            {
-                ctx.rect(j, i, rectWidth, canWidth);
-                squareArray.push({x:(j+rectWidth/2) , y:(i+rectHeight/2)});
-                board.push({x:j, y:i});
-                ctx.stroke();
-                piecesArray.push({id:(count),owner:("NONE"),unit:("NONE")});//////
-                //console.log(piecesArray[count].owner)
-                count++;
-            }
-        } 
-    }*/
     pollServer("giveBoard");
     
 }
@@ -138,14 +107,10 @@ async function makeMove(from, to) {
     let dataRespond = await response.json();
     if(dataRespond['type']=="legal")
     {
-        //console.log(dataRespond['type']);
-        //document.getElementById("turn").style.color =colorYou;
         document.getElementById("turn").textContent = "Wait";
         let txt = enemyName +" is thinking";
         document.getElementById("turnYou").textContent = enemyName +" is thinking"; 
 
-       // console.log(dataRespond['data']);
-        //piecesArray = dataRespond['data'];
         let tempUni = piecesArray[from].unit;
         let tempWho = piecesArray[from].byWho;
         piecesArray[from].unit =piecesArray[to].unit;
@@ -186,13 +151,8 @@ async function makeMove(from, to) {
         {
             clearPieceBoard(i); 
             setPiece(i);
-            // if(piecesArray[i].byWho!='NONE' && piecesArray[i].byWho!=ours.textContent)
-            // {
-            //     document.getElementById("other").textContent=piecesArray[i].byWho;
-            // }
         }
-        //makeMove(from, to);
-        //return false;
+
     }
     else if(dataRespond['type']=="opa")
     {
@@ -252,12 +212,8 @@ async function pollServer(type) {
         {
             clearPieceBoard(i); 
             setPiece(i);
-            // if(piecesArray[i].byWho!='NONE' && piecesArray[i].byWho!=ours.textContent)
-            // {
-            //     document.getElementById("other").textContent=piecesArray[i].byWho;
-            // }
         }
-        //pollServer();
+
     }
     else if(dataRespond['type']=="lost")
     {
@@ -277,7 +233,7 @@ async function pollServer(type) {
     else if(dataRespond['type']=="timeout")
     {
 
-        console.log("EXASE APO XRONO");
+        //console.log("EXASE APO XRONO");
         pollServer();
     }
     
@@ -342,9 +298,6 @@ function clearPieceBoard(i){
         ctx.rect(board[i].x, board[i].y , 60, 60);
         ctx.strokeStyle  = "red";
         ctx.stroke();
-        // ctx.fillStyle="#7fd06f";
-        // ctx.fillRect(board[i].x, board[i].y , 60, 60);
-        // ctx.stroke();
 }
 function colorGrid(i){
     ctx.lineWidth = 1;
@@ -492,13 +445,8 @@ function movePiece(from, to, isLegal){
     {
         clearPieceBoard(to);
         clearPieceBoard(from);
-        // let temp=piecesArray[from];
-        // piecesArray[from] = piecesArray[to];
-        // piecesArray[to] = temp;
-        //piecesArray[from].owner = piecesArray[to].owner;
         setPiece(to);
         setPiece(from);
-        //placePieces(i, "red");
     }
     else
     {
@@ -578,9 +526,8 @@ function showLegalMoves(i){
 }
 function timer(){
     let time =30;
-
-    const countdown = setInterval(() => {
-        //clearInterval(countdown);
+    clearInterval(countdown);
+    countdown = setInterval(() => {
         if (time <= 0) 
         {
             clearInterval(countdown); 
@@ -593,9 +540,4 @@ function timer(){
             time--; 
         }
     }, 1000);
-}
-
-
-function boardBackground(){
-
 }
