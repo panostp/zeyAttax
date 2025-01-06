@@ -147,7 +147,7 @@ async function getJoinableGames() {
       { 
         console.log(butt.dataset.index);
         console.log(joinableGames[i]);
-        window.location.href = 'https://users.iee.ihu.gr/~iee2019088/ADISE24_zeyAtaxx//back/checkUser.php?id='+joinableGames[i][0];
+        window.location.href = 'https://users.iee.ihu.gr/~iee2019088/ADISE24_zeyAtaxx/back/checkUser.php?id='+joinableGames[i][0];
       });
       //butt.setAttribute("id", joinableGames[i]);
       //butt.addEventListener("onclick")

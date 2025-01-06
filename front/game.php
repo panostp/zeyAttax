@@ -18,7 +18,7 @@ if(isset($row['player1']) )
 {
     if($row['player0']!=$_SESSION['username'] && $row['player1']!=$_SESSION['username'])
     {
-        header("Location: ../back/checkUser.php?id=".urlencode($_GET['id']));
+        header("Location: https://users.iee.ihu.gr/~iee2019088/ADISE24_zeyAtaxx/back/checkUser.php?id=".urlencode($_GET['id']));
     }
 }
 
