@@ -1,7 +1,7 @@
 <?php
     //session_start();
-    include_once "../back/validateLogin.php";
-    include_once '../back/inactive.php';
+    include_once "validateLogin.php";
+    include_once 'inactive.php';
     $dbname = "ataxx";
     include "connect.php";
     if (isset($_GET['id']) /*&& isset($_GET['user'])*/)  
@@ -11,7 +11,7 @@
        
         if (empty($_SESSION['username']))
         {
-            header("Location: ../front/index.php?error=".urlencode("please log in first")."&id=".urlencode($id));
+            header("Location: https://users.iee.ihu.gr/~iee2019088/ADISE24_zeyAtaxx/front/index.php?error=".urlencode("please log in first")."&id=".urlencode($id));
             exit();
         }
         $player1=$_SESSION['username'];
@@ -23,7 +23,7 @@
         $result = $stmt->get_result();
         if(mysqli_num_rows($result) > 0)
         {
-            header("Location: ../front/lobby.php?error=".urlencode("hey get outa here"));
+            header("Location: https://users.iee.ihu.gr/~iee2019088/ADISE24_zeyAtaxx/front/lobby.php?error=".urlencode("hey get outa here"));
             $row = mysqli_fetch_assoc($result);
             $sql = "DELETE FROM lobby Where player0='$player1' OR player1='$player1'";
             $clear = mysqli_query($conn, $sql);
@@ -76,7 +76,7 @@
 
         }
 
-        header("Location: ../front/game.php?id=".urlencode($id)."&user=");
+        header("Location: https://users.iee.ihu.gr/~iee2019088/ADISE24_zeyAtaxx/front/game.php?id=".urlencode($id)."&user=");
         exit();
         //echo htmlspecialchars($user);
     }
