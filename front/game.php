@@ -100,7 +100,7 @@ if (isset($_GET['user'])) {
 
     <script>
 
-        let colorMe = `<?php
+        const colorMe = `<?php
         $dbname = "ataxx";
         include (__DIR__ . "/../back/connect.php");  
         $stmt = $conn->prepare("SELECT red  FROM lobby WHERE  id = ? ");
@@ -112,13 +112,13 @@ if (isset($_GET['user'])) {
         {
             $row = mysqli_fetch_assoc($result);
             if($row['red']==  $_SESSION['username'])
-	    {
-		$temp = "red";    
+	        {
+		    $temp = "red";    
                 echo $temp;
             }
             else
-	    {
-		$temp = "blue";
+	        {
+		    $temp = "blue";
                 echo $temp;
             }
         }
@@ -126,12 +126,12 @@ if (isset($_GET['user'])) {
         let colorYou;
 	if(colorMe=="red")
 	{
-		colorMe="red";
+		//colorMe="red";
 		colorYou="blue";
 	}
 	else
 	{
-	    colorMe = "blue";
+	    //colorMe = "blue";
 	    colorYou = "red";
 	}
         const tableID = "<?php echo $_GET['id']; ?>";

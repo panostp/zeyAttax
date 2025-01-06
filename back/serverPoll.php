@@ -147,14 +147,15 @@ while (true)
 
     }
     usleep(500000); 
-    /*if ((time() - $_SERVER['REQUEST_TIME']) >= 30 && $row['prepPhase']==0) 
+    if ((time() - $_SERVER['REQUEST_TIME']) >= 30 && $row['prepPhase']==0) 
     {
         echo json_encode([
-            'type' => "gameOver",
+            'type' => "lost",
             'data' => NULL
         ]);
+        include_once "./updateLeaderboard.php";
         exit();
-    }*/
+    }
     if ((time() - $_SERVER['REQUEST_TIME']) >= 30) 
     {
         echo json_encode([
