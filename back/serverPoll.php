@@ -33,7 +33,17 @@ function returnBoard($conn, $tableName, $type){
                 
         }
     }
-    
+    if($type == timeLost)
+    {
+        $playerName = $enemyName; 
+           
+            echo json_encode([
+                'type' => "gameOver",
+                'data' => NULL
+            ]);
+            include_once "./updateLeaderboard.php";
+            exit();
+    }
     if($emptySquares==0)
     {
         if($controlled>$enemy)//i won 
@@ -89,16 +99,8 @@ $dbname = "ataxx";
 include "connect.php";
 $Data = file_get_contents("php://input");
 $decodedData = json_decode($Data, true);
-//$playerName = $_GET['playerName'];
 $playerName = $decodedData['playerName'];
 $tableName = $decodedData['tableID'];
-/*$from = 0;
-$to = 0;
-if(isset($decodedData['from']) && isset($decodedData['to']) )
-{
-    $from = $decodedData['from'];
-    $to = $decodedData['to'];
-}*/
 $type;
 if(isset($decodedData['type']) && $decodedData['type'] =="giveBoard" )
 {
@@ -108,7 +110,6 @@ $stmt = $conn->prepare("SELECT player0 FROM lobby WHERE player0 = ? AND id = ?")
 $stmt->bind_param("ss",$playerName,  $tableName);
 $stmt->execute(); 
 $result = $stmt->get_result();
-//$row = mysqli_fetch_assoc($result);
 $turn = 0;
 if(mysqli_num_rows($result) <1)//first player goes when turn =0
 {
@@ -121,20 +122,6 @@ while (true)
     $stmt->bind_param("s",$tableName);
     $stmt->execute(); 
     $result = $stmt->get_result();
-
-
-
-
-
-    /*
-    if(mysqli_num_rows($result) <1) /// edooooooooooo
-    {
-        echo json_encode([
-            'type' => "gameOver",
-            'data' => NULL
-        ]);
-        exit();
-    }*/
     $row = mysqli_fetch_assoc($result);
     if($row['prepPhase']==2)
     {
@@ -149,12 +136,7 @@ while (true)
     usleep(500000); 
     if ((time() - $_SERVER['REQUEST_TIME']) >= 30 && $row['prepPhase']==0) 
     {
-        echo json_encode([
-            'type' => "lost",
-            'data' => NULL
-        ]);
-        include_once "./updateLeaderboard.php";
-        exit();
+        returnBoard($conn, $tableName, "timeLost");
     }
     if ((time() - $_SERVER['REQUEST_TIME']) >= 30) 
     {
