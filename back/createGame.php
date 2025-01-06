@@ -55,7 +55,7 @@
                 if (!$result) 
                 {
                     $playerName = $_POST['username'];
-                    include_once "./setUpGame.php";
+                    include "setUpgame.php";
                     //exec("php clearInactiveGame.php $playerName > /dev/null 2>&1 &"); //careful
                     if($public >1)
                     {

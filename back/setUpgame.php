@@ -143,54 +143,16 @@
          $dbname = "ataxx";
          include "connect.php";
          global $serverName;
-         //global $room;
-         //$sqlCHECK = "SELECT id FROM $room";
-         //$resultCHECK = mysqli_query($conn, $sqlCHECK);
-         /*$stmt = $conn->prepare("SELECT player0 FROM lobby WHERE id = ? ");
-         $stmt->bind_param("s", $serverName);
-         $stmt->execute(); 
-         $result = $stmt->get_result();
-   
-         if (mysqli_num_rows($resultCHECK) >= 100) 
-         {
-             //header("Location: ../front/index.php?errorSignUp=room is full");
-             exit();
-         }*/
-         //$sql = "INSERT INTO $room(id, unit, byWho) VALUES ( $id, '$unit', '$byWHo')";
-         //$sql = "INSERT INTO $serverName(id, unit, byWho) VALUES ( $id, '$unit', '$byWho')";
-        // $result = mysqli_query($conn, $sql);
-
 
          $stmt = $conn->prepare("INSERT INTO $serverName(id, unit, byWho) VALUES ( ?, ?, ?)");
          $stmt->bind_param("iss", $id, $unit,  $byWho);
          $stmt->execute(); 
-         // if ($conn->query($sql) === TRUE) {
-         // echo "New record created successfully";
-         // } else {
-         // echo "Error: " . $sql . "<br>" . $conn->error;
-         // }
+
    
          $conn->close();
       }
       createBoard();
-      // $red = new player("red");
-      // $blue = new player("blue");
-   
-      // $board[0][0]->setUnit("pawn", "blue");
-      // $board[9][9]->setUnit("pawn", "blue");
-      // $board[0][9]->setUnit("pawn", "red");
-      // $board[9][0]->setUnit("pawn", "red");
-      // placementRound($board, $red, $blue);
-   
-   
-
-
-     /* $tempo=0;
-      $stmt = $conn->prepare("UPDATE  lobby SET prepPhase = ? WHERE id = ? ");
-      $stmt->bind_param("is",$tempo, $serverName);
-      $stmt->execute();*/
-      //$result = $stmt->get_result();
-      $conn->close();
+      //$conn->close();
    }
 
 
