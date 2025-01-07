@@ -100,7 +100,7 @@ if (isset($_GET['user'])) {
 
     <script>
 
-        const colorMe = `<?php
+        let colorMe = `<?php
         $dbname = "ataxx";
         include (__DIR__ . "/../back/connect.php");  
         $stmt = $conn->prepare("SELECT red  FROM lobby WHERE  id = ? ");
@@ -123,6 +123,7 @@ if (isset($_GET['user'])) {
             }
         }
         ?>`;
+        colorMe = colorMe.replace(/\s/g, "");
         let colorYou;
 	if(colorMe=="red")
 	{

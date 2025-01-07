@@ -1,11 +1,6 @@
 <?php
 //set_time_limit(30);
 header('Content-Type: application/json');
-
-
-
-
-
 function returnBoard($conn, $tableName, $type){
     global $playerName;
     global $tableName;
@@ -33,7 +28,29 @@ function returnBoard($conn, $tableName, $type){
                 
         }
     }
-    if($type == timeLost)
+    if($type == "endGame")
+    {
+        $stmt = $conn->prepare("SELECT red FROM lobby WHERE id = ? ");
+        $stmt->bind_param("s",$tableName);
+        $stmt->execute(); 
+        $result = $stmt->get_result();
+        $row = mysqli_fetch_assoc($result);
+        if($row['red'] == $playerName)
+        {
+            $type = "gameOver";
+        }
+        else
+        {
+          $type = "lost";
+        }
+        echo json_encode([
+            'type' => $type,
+            'data' => NULL
+        ]);
+        include_once "./updateLeaderboard.php";
+        exit();
+    }
+    if($type == "timeLost")
     {
         $playerName = $enemyName; 
            
@@ -125,7 +142,7 @@ while (true)
     $row = mysqli_fetch_assoc($result);
     if($row['prepPhase']==2)
     {
-        returnBoard($conn, $tableName, "play");
+        returnBoard($conn, $tableName, "endGame");
 
     }
     if ((time() - $_SERVER['REQUEST_TIME']) >= 30 && $row['prepPhase']==0) 

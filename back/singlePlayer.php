@@ -47,14 +47,13 @@ function checkForEnemies($myPawns, $boardInfo, &$points){
     }
 }
 
-function playCPU($conn, $boardInfo, &$type, $diffi){
+function playCPU($conn, $boardInfo, &$type){
     global $playerName;
     global $tableName;
     global $public;
     $myPawns = [];
     foreach($boardInfo as $board)
     {
-       // $boardInfo[]= $row;
         if($board['byWho']=='CPU')//CPU
         {
             $myPawns[] = $board['id'];
@@ -105,23 +104,21 @@ function playCPU($conn, $boardInfo, &$type, $diffi){
 
 
     }
-    //sleep(1);
     if( $maxPoint ==0)
     {
         $playerName = 'CPU';
         echo json_encode([
-            'type' => "gameover",
-            'data' => sizeof($myPawns)
+            'type' => "gameOver",
+            'data' => NULL
         ]);
         include_once "./updateLeaderboard.php";
         exit();
     }
     else
         moveIt($maxId[1], $maxId[0], $conn, 'CPU');
-    //return $maxId;
     
 }
-playCPU($conn, $boardInfo, $turn, "EASY");
+playCPU($conn, $boardInfo, $turn);
 
 
 ?>

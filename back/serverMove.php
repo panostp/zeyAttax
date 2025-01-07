@@ -63,7 +63,7 @@ function validMove($to, $from)
 
 
     //$tens = intdiv($index+1, 10);
-    //    if((abs($from-$to)<3 &&  intdiv($from, 10) == intdiv($to, 10) )|| (abs($from-$to)%10==0 && abs($from-$to)<=20 ) ||  abs($from-$to +10)<2 ||   abs($from-$to -10)<2  ||  abs($from-$to +20)==2 ||   abs($from-$to -20)==2)     
+    //if((abs($from-$to)<3 &&  intdiv($from, 10) == intdiv($to, 10) )|| (abs($from-$to)%10==0 && abs($from-$to)<=20 ) ||  abs($from-$to +10)<2 ||   abs($from-$to -10)<2  ||  abs($from-$to +20)==2 ||   abs($from-$to -20)==2)     
     //if((abs($from-$to)<3 &&  intdiv($from, 10) == intdiv($to, 10) )|| (abs($from-$to)<3 &&  intdiv($from, 10) == (intdiv($to, 10) +1) ) || (abs($from-$to)<3 &&  intdiv($from, 10) == (intdiv($to, 10) -1) ))
     /* abs($from-$to +10)<2 ||   abs($from-$to -10)<2  || */ 
 
@@ -124,29 +124,6 @@ if(mysqli_num_rows($result) <1)//first player goes when turn =0
     $turn =1;
 }
 //===================================================================
-/*$sql = "SELECT COUNT(*) 
-        FROM INFORMATION_SCHEMA.TABLES 
-        WHERE TABLE_SCHEMA = ? AND TABLE_NAME = ?";
-
-$stmt = $conn->prepare($sql);
-if ($stmt) 
-{
-    $databaseName = $conn->query("SELECT DATABASE()")->fetch_row()[0];
-    $stmt->bind_param("ss", $dbname, $tableName);
-    if ($stmt->execute()) 
-    {
-        $stmt->bind_result($count);
-        $stmt->fetch();
-        if ($count < 1) 
-        {
-            echo json_encode([
-                'type' => "opa",
-                'data' => NULL
-            ]);
-            exit();
-        }
-    }
-}*/
 $stmt  = $conn->prepare("SHOW TABLES LIKE '$tableName'");
 $stmt->execute(); 
 $result = $stmt->get_result();
